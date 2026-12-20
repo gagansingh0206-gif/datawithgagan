@@ -1,8 +1,12 @@
 {
   // Cloudflare settings for the datawithgagan website
   "name": "datawithgagan",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    // only /admin goes through src/index.js (password check); everything else is served directly
+    "run_worker_first": ["/admin", "/admin/*"]
   }
 }
