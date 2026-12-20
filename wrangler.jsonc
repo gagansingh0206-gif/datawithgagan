@@ -1,0 +1,8 @@
+{
+  // Cloudflare settings for the datawithgagan website
+  "name": "datawithgagan",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

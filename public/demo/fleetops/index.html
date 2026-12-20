@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FleetOps — Live demo · datawithgagan</title>
+<style>
+  html,body{margin:0;height:100%;background:#fff;font-family:system-ui,-apple-system,sans-serif}
+  .bar{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#000;color:#fff;font-size:13px}
+  .bar a{color:#fff;text-decoration:none;opacity:.85}
+  .bar a:hover{opacity:1}
+  iframe{display:block;border:0;width:100%;height:calc(100% - 40px)}
+  .load{position:fixed;inset:40px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#555;font-size:14px;background:#fff;transition:opacity .4s}
+  .dot{width:10px;height:10px;border-radius:50%;background:#000;animation:p 1s infinite alternate}
+  @keyframes p{to{transform:scale(1.8);opacity:.3}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="/">← datawithgagan</a><span>FleetOps · live demo with fictional data</span><a href="https://script.google.com/macros/s/AKfycbxB86s8ghV7-qehHRcBe8fEkBnUO39s9bof2XKM9-hLlXA_1xd1liNlm63tEPdJqNFbgQ/exec" target="_blank" rel="noopener">Open full screen ↗</a></div>
+<div class="load" id="load"><div class="dot"></div>Loading the demo…</div>
+<iframe src="https://script.google.com/macros/s/AKfycbxB86s8ghV7-qehHRcBe8fEkBnUO39s9bof2XKM9-hLlXA_1xd1liNlm63tEPdJqNFbgQ/exec" title="FleetOps live demo" allow="clipboard-write"
+  onload="var l=document.getElementById('load');l.style.opacity=0;setTimeout(function(){l.remove()},400)"></iframe>
+</body>
+</html>
