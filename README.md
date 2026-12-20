@@ -6,3 +6,4 @@ My portfolio website, live at https://datawithgagan.gagansingh0206.workers.dev
 - `wrangler.jsonc` tells Cloudflare to publish the `public` folder
 
 Every change pushed to this repository is published by Cloudflare automatically.
+First auto deploy test
