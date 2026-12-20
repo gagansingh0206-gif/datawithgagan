@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Studio · datawithgagan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#fff;--muted:#8f8f8f;--line:#1c1c1c;--card:#0b0b0b;--green:#06c167;--amber:#f5a623}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+#glow{position:fixed;width:600px;height:600px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.06),transparent 60%);transform:translate(-50%,-50%);left:-999px;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:36px 5vw 80px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.5px}
+.mk{width:28px;height:28px;border-radius:9px;background:#fff;position:relative}
+.mk::before{content:'';position:absolute;left:7px;right:7px;top:8px;height:2.5px;border-radius:2px;background:#000;box-shadow:0 5px 0 #000,0 10px 0 #000}
+.lock{font-size:12px;color:var(--muted);border:1px solid #262626;padding:7px 13px;border-radius:999px;display:flex;gap:8px;align-items:center}
+.lock b{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.hello{color:var(--muted);font-size:15px;margin-bottom:8px}
+h1{font-size:clamp(38px,6vw,72px);font-weight:800;letter-spacing:-.045em;line-height:1}
+h1 span{color:#5a5a5a}
+h2{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#5e5e5e;margin:56px 0 18px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px;min-height:130px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.tile::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.07),transparent 45%);opacity:0;transition:opacity .3s}
+.tile:hover{transform:translateY(-5px);border-color:#333}.tile:hover::after{opacity:1}
+.tile .ic{font-size:13px;color:var(--muted);margin-bottom:auto}
+.tile h3{font-size:18px;font-weight:600;letter-spacing:-.3px}
+.tile p{font-size:13px;color:var(--muted)}
+.tile .go{position:absolute;top:20px;right:20px;color:#555;transition:transform .25s,color .25s}
+.tile:hover .go{transform:translate(3px,-3px);color:#fff}
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.col h4{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between}
+.item{background:#121212;border:1px solid #1f1f1f;border-radius:14px;padding:13px 14px;margin-bottom:8px;font-size:14px;display:flex;align-items:center;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.notes{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+textarea{width:100%;min-height:220px;background:var(--card);border:1px solid var(--line);border-radius:20px;color:#fff;font:inherit;font-size:15px;line-height:1.6;padding:20px;resize:vertical;outline:none;transition:border-color .2s}
+textarea:focus{border-color:#444}
+.side{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;font-size:14px;color:#cfcfcf;line-height:1.7}
+.side b{color:#fff}
+.saved{font-size:12px;color:var(--muted);margin-top:8px;height:16px}
+.rv{opacity:0;transform:translateY(24px);animation:in .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+@media(max-width:800px){.pipe,.notes{grid-template-columns:1fr}#glow{display:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<div class="wrap">
+  <header><a href="/" class="logo"><span class="mk"></span>Studio</a><span class="lock"><b></b>Private · only you can see this</span></header>
+  <div class="hello rv" id="hello">Hello, Gagan</div>
+  <h1 class="rv" style="animation-delay:.06s">Your studio.<br><span>Everything in one place.</span></h1>
+
+  <h2>Live</h2>
+  <div class="grid">
+    <a class="tile rv" href="/" target="_blank"><span class="ic">Website</span><h3>datawithgagan</h3><p>Public portfolio</p><span class="go">↗</span></a>
+    <a class="tile rv" href="/demo/fleetops/" target="_blank"><span class="ic">Live demo</span><h3>FleetOps</h3><p>Admin · OM · Agent · CEO · demo123</p><span class="go">↗</span></a>
+    <a class="tile rv" href="https://www.linkedin.com/feed/" target="_blank"><span class="ic">Social</span><h3>LinkedIn</h3><p>Reply to comments on the post</p><span class="go">↗</span></a>
+  </div>
+
+  <h2>Build tools</h2>
+  <div class="grid">
+    <a class="tile rv" href="https://github.com/gagansingh0206-gif/datawithgagan" target="_blank"><span class="ic">Code</span><h3>GitHub repo</h3><p>Upload files here to update the site</p><span class="go">↗</span></a>
+    <a class="tile rv" href="https://dash.cloudflare.com/?to=/:account/workers-and-pages" target="_blank"><span class="ic">Hosting</span><h3>Cloudflare</h3><p>Builds, links and settings</p><span class="go">↗</span></a>
+    <a class="tile rv" href="https://one.dash.cloudflare.com/" target="_blank"><span class="ic">Security</span><h3>Zero Trust</h3><p>Who can open this page</p><span class="go">↗</span></a>
+    <a class="tile rv" href="https://supabase.com/dashboard/projects" target="_blank"><span class="ic">Database</span><h3>Supabase</h3><p>Data and logins for next projects</p><span class="go">↗</span></a>
+    <a class="tile rv" href="https://script.google.com/home" target="_blank"><span class="ic">Scripts</span><h3>Apps Script</h3><p>FleetOps demo project</p><span class="go">↗</span></a>
+  </div>
+
+  <h2>Project pipeline</h2>
+  <div class="pipe">
+    <div class="col rv"><h4>Live <span>2</span></h4>
+      <div class="item"><span class="dot" style="background:var(--green)"></span>Portfolio website</div>
+      <div class="item"><span class="dot" style="background:var(--green)"></span>FleetOps demo</div></div>
+    <div class="col rv"><h4>Next <span>2</span></h4>
+      <div class="item"><span class="dot" style="background:var(--amber)"></span>PO Capture demo</div>
+      <div class="item"><span class="dot" style="background:var(--amber)"></span>LinkedIn + GitHub icons on site</div></div>
+    <div class="col rv"><h4>Ideas <span>3</span></h4>
+      <div class="item"><span class="dot" style="background:#555"></span>P&amp;L Automation demo</div>
+      <div class="item"><span class="dot" style="background:#555"></span>Own domain (datawithgagan.com)</div>
+      <div class="item"><span class="dot" style="background:#555"></span>Contact form with Supabase</div></div>
+  </div>
+
+  <h2>Notes</h2>
+  <div class="notes">
+    <div><textarea id="notes" placeholder="Write anything: ideas, client leads, things to fix..."></textarea><div class="saved" id="saved"></div></div>
+    <div class="side rv"><b>Good to know</b><br>Notes save automatically, but only in this browser on this device.<br><br>Never keep company data or passwords here.</div>
+  </div>
+</div>
+<script>
+const g=document.getElementById('glow');addEventListener('mousemove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--x',e.clientX-r.left+'px');t.style.setProperty('--y',e.clientY-r.top+'px')}));
+document.querySelectorAll('.rv').forEach((el,i)=>el.style.animationDelay=(i*40)+'ms');
+const h=new Date().getHours();document.getElementById('hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Gagan';
+const n=document.getElementById('notes'),s=document.getElementById('saved');let tm;
+try{n.value=localStorage.getItem('studio_notes')||''}catch(e){}
+n.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem('studio_notes',n.value);s.textContent='Saved'}catch(e){s.textContent='Could not save in this browser'}},500)});
+</script>
+</body>
+</html>
