@@ -14,17 +14,74 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 #grain{position:fixed;inset:-50px;pointer-events:none;z-index:50;opacity:.06;background-size:180px 180px}
-.lb{position:fixed;left:0;right:0;height:50vh;background:#000;z-index:60;transition:transform 1.4s cubic-bezier(.7,0,.2,1) .25s}
-.lb.t{top:0}.lb.b{bottom:0}
-body.go .lb.t{transform:translateY(-100%)}body.go .lb.b{transform:translateY(100%)}
 /* top bar */
-.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 24px));height:56px;z-index:40;display:flex;align-items:center;gap:14px;padding:0 10px 0 18px;border-radius:28px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
-.top .back{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;color:#ddd}
-.top .back:hover{color:#fff}
-.top .ttl{font-size:13px;color:var(--mut);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip{font-size:12px;font-weight:600;padding:7px 12px;border-radius:20px;background:#1b1b1b;border:1px solid #2a2a2a;color:#bbb;display:flex;gap:7px;align-items:center;white-space:nowrap}
 .chip i{width:7px;height:7px;border-radius:50%;background:#777}
 .chip.live i{background:#22c55e;box-shadow:0 0 10px #22c55e}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#000;transition:opacity .8s ease}
+#intro.out{opacity:0;pointer-events:none}
+#warp{position:absolute;inset:0;width:100%;height:100%}
+.itl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;transform:scale(.7);filter:blur(14px);transition:all .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#intro.title .itl{opacity:1;transform:none;filter:none}
+.itl span{font-size:12px;letter-spacing:.5em;color:#ff4d5a;font-weight:700}
+.itl b{font-size:clamp(46px,9vw,120px);font-weight:900;letter-spacing:-.05em;background:linear-gradient(90deg,#ff2d55,#ff9f0a,#ffd60a,#64d2ff,#bf5af2);-webkit-background-clip:text;background-clip:text;color:transparent}
+#skip{position:absolute;right:28px;bottom:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#ddd;font:600 13px Inter,sans-serif;padding:10px 16px;border-radius:8px;cursor:pointer}
+#skip:hover{background:rgba(255,255,255,.16);color:#fff}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;height:68px;display:flex;align-items:center;gap:34px;padding:0 max(24px,calc((100% - 1200px)/2));background:linear-gradient(180deg,rgba(0,0,0,.85),transparent);transition:background .4s}
+.nav.solid{background:rgba(9,9,9,.96);box-shadow:0 1px 0 #1a1a1a}
+.brand{font-weight:900;letter-spacing:.08em;font-size:17px;color:var(--red);white-space:nowrap}
+.links{display:flex;gap:22px;align-items:center;flex:1}
+.links a,.links button{font:500 14px Inter,sans-serif;color:#d6d6d6;background:none;border:0;cursor:pointer;white-space:nowrap;transition:color .2s}
+.links a:hover,.links button:hover{color:#fff}
+.links a.on{color:#fff;font-weight:700}
+.right{display:flex;align-items:center;gap:14px}
+.search{position:relative;display:flex;align-items:center;border:1px solid transparent;transition:all .35s;height:38px;padding:0 6px}
+.search.open{border-color:#ddd;background:rgba(0,0,0,.85)}
+.search button{background:none;border:0;color:#fff;cursor:pointer;display:flex;padding:4px}
+.search input{width:0;opacity:0;background:none;border:0;outline:0;color:#fff;font:14px Inter,sans-serif;transition:all .35s}
+.search.open input{width:230px;opacity:1;padding:0 6px}
+#sRes{position:absolute;top:44px;right:-1px;width:330px;background:rgba(14,14,14,.97);border:1px solid #2a2a2a;border-radius:10px;overflow:hidden;display:none;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#sRes.on{display:block}
+#sRes a{display:block;padding:11px 14px;border-bottom:1px solid #1c1c1c;cursor:pointer}
+#sRes a:hover,#sRes a.act{background:#1d1d1d}
+#sRes a b{display:block;font-size:14px}
+#sRes a span{font-size:12.5px;color:#999}
+#sRes .empty{padding:14px;color:#888;font-size:13px}
+.srcPanel{position:absolute;top:62px;left:max(24px,calc((100% - 1200px)/2 + 300px));width:360px;background:rgba(14,14,14,.97);border:1px solid #2a2a2a;border-radius:12px;padding:8px;display:none;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.srcPanel.on{display:block}
+.srcPanel a{display:block;padding:10px 12px;border-radius:8px;font-size:14px}
+.srcPanel a:hover{background:#1e1e1e}
+.srcPanel a small{display:block;color:#888;font-size:12px;margin-top:2px}
+/* profiles */
+.who{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 20px 60px;text-align:center;background:radial-gradient(60% 50% at 50% 40%,#160609,#070707 70%)}
+.who h2{font-size:clamp(30px,4.4vw,56px);font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.who p{color:#8d8d8d;font-size:15px;margin-bottom:44px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,150px));gap:28px;justify-content:center}
+.tile{display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;transform:translateY(24px) scale(.92);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+body.ready .tile{opacity:1;transform:none}
+.av{width:150px;height:150px;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));outline:3px solid transparent;outline-offset:3px;transition:transform .3s,outline-color .3s,box-shadow .3s}
+.av:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.av svg{width:62px;height:62px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.tile b{font-size:17px;font-weight:600;color:#9a9a9a;transition:color .3s}
+.tile small{font-size:12.5px;color:#666;margin-top:-6px}
+.tile:hover .av{transform:scale(1.07);outline-color:#fff;box-shadow:0 18px 50px -10px var(--c1)}
+.tile:hover .av:after{transform:translateX(120%)}
+.tile:hover b{color:#fff}
+.watch{margin-top:52px;border:1px solid #555;color:#aaa;padding:12px 26px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:all .6s .7s}
+body.ready .watch{opacity:1}
+.watch:hover{border-color:#fff;color:#fff}
+section[id]{scroll-margin-top:70px}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{filter:none}20%,60%{filter:brightness(1.7) drop-shadow(0 0 12px #fff)}}
+.pulse{animation:pulse 1.6s ease}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(225,29,46,.0)}25%{box-shadow:0 0 0 3px rgba(225,29,46,.7)}100%{box-shadow:0 0 0 0 rgba(225,29,46,0)}}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,130px))}.av{width:130px;height:130px}}
+@media (max-width:820px){.nav{height:auto;flex-wrap:wrap;gap:0;padding:10px 16px 0}.brand{flex:1;line-height:40px}.links{order:3;flex-basis:100%;overflow-x:auto;gap:20px;padding:6px 0 10px;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.chip{display:none}
+ .search.open input{width:150px}#sRes{width:calc(100vw - 32px);right:-8px}.srcPanel{left:16px;right:16px;width:auto;top:96px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,140px));gap:22px}.av{width:120px;height:120px}.av svg{width:50px;height:50px}.who{padding-top:130px}}
 /* hero */
 .hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:120px max(24px,calc((100% - 1100px)/2)) 80px;overflow:hidden}
 .beam{position:absolute;inset:-20%;background:radial-gradient(40% 35% at var(--mx,70%) var(--my,40%),rgba(225,29,46,.38),transparent 70%),radial-gradient(30% 50% at 85% 110%,rgba(143,15,27,.5),transparent 70%);filter:blur(10px);transition:background .2s;pointer-events:none}
@@ -83,22 +140,50 @@ svg.chart{width:100%;height:auto;display:block;overflow:visible}
 footer{padding:70px max(24px,calc((100% - 1100px)/2)) 60px;border-top:1px solid #151515;color:#777;font-size:13.5px;line-height:1.8}
 footer b{color:#ddd}
 footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
-@media (max-width:820px){.grid2,.cards{grid-template-columns:1fr}.top .ttl{display:none}.panel{padding:18px 14px 12px}.ch{padding:84px 20px}.trio{gap:26px}.chart text{font-size:19px}.wide text{font-size:30px!important}}
-@media (prefers-reduced-motion:reduce){.bar,.hb,.draw,.card,.fade{transition:none!important}.rays{animation:none}.lb{display:none}}
+@media (max-width:820px){.grid2,.cards{grid-template-columns:1fr}.panel{padding:18px 14px 12px}.ch{padding:84px 20px}.trio{gap:26px}.chart text{font-size:19px}.wide text{font-size:30px!important}}
+@media (prefers-reduced-motion:reduce){.bar,.hb,.draw,.card,.fade{transition:none!important}.rays{animation:none}#intro{display:none}.tile,.watch{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="lb t"></div><div class="lb b"></div>
 <div id="grain"></div>
 <div id="tip"></div>
 
-<nav class="top">
-  <a class="back" href="/">← datawithgagan</a>
-  <span class="ttl">Netflix by the numbers · an independent data story</span>
-  <span class="chip" id="src"><i></i>Loading data</span>
+<div id="intro"><canvas id="warp"></canvas><div class="itl"><span>A DATA STORY ON NETFLIX</span><b>by the numbers</b></div><button id="skip">Skip intro ›</button></div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#home">BY THE NUMBERS</a>
+  <div class="links">
+    <a href="#home" class="on" id="lHome">Home</a>
+    <a href="/">datawithgagan</a>
+    <button id="srcBtn" aria-expanded="false">Sources ▾</button>
+    <a id="sheetLink" href="https://docs.google.com/spreadsheets/d/1OZ023-pONhIcHqsuzk3FDWDJ9n1oKh938M5VEZbxk2E/edit" target="_blank" rel="noopener">Google Sheet ↗</a>
+  </div>
+  <div class="right">
+    <div class="search" id="search">
+      <button id="sBtn" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <input id="sIn" placeholder="Year, quarter, region…" autocomplete="off">
+      <div id="sRes"></div>
+    </div>
+    <span class="chip" id="src"><i></i>Loading data</span>
+  </div>
+  <div class="srcPanel" id="srcPanel">
+    <a href="https://ir.netflix.net/" target="_blank" rel="noopener">Netflix Investor Relations ↗<small>Shareholder letters and earnings</small></a>
+    <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001065280&amp;type=10-K" target="_blank" rel="noopener">Annual reports (10-K) on SEC ↗<small>Yearly revenue, profit, regions, members</small></a>
+    <a href="https://s22.q4cdn.com/959853165/files/doc%5Ffinancials/2025/q4/FINAL-Q4-25-Shareholder-Letter.pdf" target="_blank" rel="noopener">Q4 2025 shareholder letter ↗<small>2025 quarters by region, 2026 guidance</small></a>
+    <a href="https://www.sec.gov/Archives/edgar/data/0001065280/000106528026000290/ex991_q326.htm" target="_blank" rel="noopener">Q3 2026 results ↗<small>Latest quarter and Q4 2026 forecast</small></a>
+    <a href="https://docs.google.com/spreadsheets/d/1OZ023-pONhIcHqsuzk3FDWDJ9n1oKh938M5VEZbxk2E/edit" target="_blank" rel="noopener">The data behind this page ↗<small>Google Sheet, updated by Gagan</small></a>
+  </div>
 </nav>
 
-<section class="hero" id="hero">
+<section class="who" id="home">
+  <h2>Who's exploring today?</h2>
+  <p>Pick a chapter, or watch the whole story from the start.</p>
+  <div class="tiles"><a class="tile" href="#ch1" style="--c1:#e11d2e;--c2:#ff8a3d;transition-delay:0.00s"><span class="av"><svg viewBox="0 0 24 24"><path d="M4 20V13M10 20V9M16 20V5M22 20H2"/></svg></span><b>Growth</b><small id="k1"></small></a><a class="tile" href="#ch2" style="--c1:#7b2ff7;--c2:#f107a3;transition-delay:0.08s"><span class="av"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>Profit</b><small id="k2"></small></a><a class="tile" href="#ch3" style="--c1:#0061ff;--c2:#21d4fd;transition-delay:0.16s"><span class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b>World</b><small id="k3"></small></a><a class="tile" href="#ch4" style="--c1:#0f9b6c;--c2:#b6e03c;transition-delay:0.24s"><span class="av"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><b>Members</b><small id="k4"></small></a><a class="tile" href="#ch5" style="--c1:#f7971e;--c2:#ffd200;transition-delay:0.32s"><span class="av"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Right now</b><small id="k5"></small></a><a class="tile" href="#ch6" style="--c1:#434343;--c2:#8e8e8e;transition-delay:0.40s"><span class="av"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><b>Insights</b><small id="k6"></small></a></div>
+  <a class="watch" href="#story">▶ Watch the full story</a>
+</section>
+
+
+<section class="hero" id="story">
   <div class="beam"></div><div class="rays"></div>
   <span class="eyebrow">A data story · 2012 to 2026</span>
   <h1>Netflix<br><span class="o">by the numbers.</span></h1>
@@ -111,7 +196,7 @@ footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
   <span class="cue">Scroll</span>
 </section>
 
-<section class="ch">
+<section class="ch" id="ch1">
   <span class="num">01</span>
   <h2>Thirteen years. <em>Not one year</em> of falling revenue.</h2>
   <p class="lede">Every bar is a year of revenue. The darker part inside is operating profit, the money left after running the business. Hover any year for the details.</p>
@@ -121,7 +206,7 @@ footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="ch">
+<section class="ch" id="ch2">
   <span class="num">02</span>
   <h2>Growth first. <em>Profit</em> followed.</h2>
   <p class="lede">For years Netflix kept almost nothing from each dollar and spent it on shows and new countries. Then the margin climbed, from about 1% to nearly 30%.</p>
@@ -131,7 +216,7 @@ footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="ch">
+<section class="ch" id="ch3">
   <span class="num">03</span>
   <h2>The world <em>pays the bills.</em></h2>
   <p class="lede" id="worldLede">Netflix splits the world into four regions. The US and Canada is still the biggest, but most of the money now comes from everywhere else.</p>
@@ -149,14 +234,14 @@ footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="ch">
+<section class="ch" id="ch4">
   <span class="num">04</span>
   <h2>A quarter of a billion, <em>then more.</em></h2>
   <p class="lede">Paid memberships at the end of each year. After 2024 Netflix stopped reporting members every quarter, so 2025 is the year-end milestone it shared.</p>
   <div class="panel rv"><svg class="chart wide" id="cMem"></svg></div>
 </section>
 
-<section class="ch">
+<section class="ch" id="ch5">
   <span class="num">05</span>
   <h2>Right now: <em>quarter by quarter.</em></h2>
   <p class="lede">The last three years, one quarter at a time, with the operating margin on top. The outlined bar is Netflix's own forecast for the current quarter.</p>
@@ -166,7 +251,7 @@ footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="ch">
+<section class="ch" id="ch6">
   <span class="num">06</span>
   <h2>What the numbers <em>say.</em></h2>
   <p class="lede">The takeaways, in one line each.</p>
@@ -225,7 +310,7 @@ function revChart(Y){const s=$("#cRev");s.innerHTML="";const W=1000,H=mobile()?5
   const max=Math.max(...Y.map(r=>r.rev))*1.12,n=Y.length,slot=(W-L-R)/n,bw=slot*.62,h=v=>(H-T-Bm)*v/max;
   for(let i=1;i<=4;i++){const yv=H-Bm-(H-T-Bm)*i/4;el("line",{x1:0,x2:W,y1:yv,y2:yv,class:"grid"},s)}
   const ev={2016:"Goes global",2020:"Lockdown boom",2022:"Ads plan",2023:"Paid sharing"};
-  Y.forEach((r,i)=>{const x=L+i*slot+(slot-bw)/2,g=el("g",{class:"col"},s);
+  Y.forEach((r,i)=>{const x=L+i*slot+(slot-bw)/2,g=el("g",{class:"col","data-k":"y"+r.year},s);
     const b=el("rect",{x,y:H-Bm-h(r.rev),width:bw,height:h(r.rev),rx:4,fill:"url(#gr)",class:"bar"},g);delay(b,i);
     if(r.op>0){const o=el("rect",{x:x+bw*.2,y:H-Bm-h(r.op),width:bw*.6,height:h(r.op),rx:3,fill:"#5a0b13",class:"bar"},g);delay(o,i+3)}
     if(!mobile()||i%3==(n-1)%3){const t=el("text",{x:x+bw/2,y:H-Bm-h(r.rev)-10,"text-anchor":"middle",class:"val fade"},g,B(r.rev).replace("$",""));delay(t,i+6)}
@@ -276,7 +361,7 @@ function regChart(G){const s=$("#cReg");s.innerHTML="";const keys=["UCAN","EMEA"
 function armChart(A){const s=$("#cArm");s.innerHTML="";const W=500,row=mobile()?84:70,H=A.length*row;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
   const max=Math.max(...A.map(a=>a.v));A.forEach((a,i)=>{const y=i*row,w=(W-90)*a.v/max;
     el("text",{x:0,y:y+18},s,RN[a.region]||a.region);
-    const b=el("rect",{x:0,y:y+28,width:w,height:mobile()?26:20,rx:5,fill:RC[a.region]||"#e11d2e",class:"hb"},s);delay(b,i,.12);
+    const b=el("rect",{"data-k":"r"+a.region,x:0,y:y+28,width:w,height:mobile()?26:20,rx:5,fill:RC[a.region]||"#e11d2e",class:"hb"},s);delay(b,i,.12);
     el("text",{x:w+10,y:y+(mobile()?48:43),class:"val fade"},s,"$"+a.v.toFixed(2))})}
 
 /* ===== 04 members ===== */
@@ -293,11 +378,11 @@ function memChart(Y){const M=Y.filter(r=>r.mem);const s=$("#cMem");s.innerHTML="
 function qChart(Q){const s=$("#cQ");s.innerHTML="";const W=1000,H=mobile()?600:400,T=56,Bm=mobile()?70:46;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
   const max=Math.max(...Q.map(r=>r.rev))*1.1,slot=W/Q.length,bw=slot*.6,h=v=>(H-T-Bm)*v/max;
   Q.forEach((r,i)=>{const x=i*slot+(slot-bw)/2,fc=/fore/i.test(r.type);
-    const b=el("rect",{x,y:H-Bm-h(r.rev),width:bw,height:h(r.rev),rx:4,fill:fc?"transparent":(r.q.endsWith(Q[Q.length-1].q.split(" ")[1])?"#e11d2e":"#6b0e17"),stroke:fc?"#999":"none","stroke-width":fc?2:0,"stroke-dasharray":fc?"6 5":"",class:"bar"},s);delay(b,i,.06);
+    const b=el("rect",{"data-k":"q"+r.q,x,y:H-Bm-h(r.rev),width:bw,height:h(r.rev),rx:4,fill:fc?"transparent":(r.q.endsWith(Q[Q.length-1].q.split(" ")[1])?"#e11d2e":"#6b0e17"),stroke:fc?"#999":"none","stroke-width":fc?2:0,"stroke-dasharray":fc?"6 5":"",class:"bar"},s);delay(b,i,.06);
     if(r.op){if(!mobile()||i%2==(Q.length-2)%2){const m=(r.op/r.rev*100).toFixed(0)+"%";el("text",{x:x+bw/2,y:H-Bm-h(r.rev)-12,"text-anchor":"middle",class:"val fade",style:mobile()?"":"font-size:13px"},s,m)}}
     else el("text",{x:x+bw/2,y:H-Bm-h(r.rev)-12,"text-anchor":"middle",class:"fade",style:"font-size:12px"},s,"est.");
     const [qq,yr]=r.q.split(" ");el("text",{x:x+bw/2,y:H-Bm+(mobile()?34:22),"text-anchor":"middle"},s,qq);if(qq=="Q1"||i==0)el("text",{x:x+bw/2,y:H-Bm+(mobile()?66:42),"text-anchor":"middle",style:"fill:#555"},s,yr);
-    bindTip(b,`<b>${r.q}${fc?" · forecast":""}</b>Revenue ${B(r.rev)}${r.op?`<br>Operating profit ${B(r.op)}<br><span>Margin ${(r.op/r.rev*100).toFixed(1)}%</span>`:"<br><span>Netflix's own forecast</span>"}`)})}
+    bindTip(b,`<b>${r.q}${fc?" · forecast":""}</b>Revenue ${B(r.rev)}${r.op?`<br>Operating profit ${B(r.op)}<br><span>Margin ${(r.op/r.rev*100).toFixed(0)}%</span>`:"<br><span>Netflix's own forecast</span>"}`)})}
 
 /* ===== insights ===== */
 function cards(I){const c=$("#cards");c.innerHTML=I.map((x,i)=>`<div class="card"><small>${String(i+1).padStart(2,"0")}</small><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p></div>`).join("");
@@ -311,21 +396,86 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 function hero(d){const Y=d.yearly,l=Y[Y.length-1],f=Y[0],m=[...Y].reverse().find(r=>r.mem);
   $("#bigL").textContent=`revenue in ${l.year}, up from ${B(f.rev)} in ${f.year}`;
   $("#t1").textContent=m?Math.round(m.mem)+"M":"–";$("#t2").textContent=(l.op/l.rev*100).toFixed(1)+"%";$("#t3").textContent=(l.rev/f.rev).toFixed(1)+"x";
-  const end=l.rev/1000,el2=$("#bigN"),t0=performance.now()+900,dur=2200;
+  const end=l.rev/1000,el2=$("#bigN"),t0=performance.now()+200,dur=2200;
   (function tick(t){const p=Math.min(Math.max((t-t0)/dur,0),1),e=1-Math.pow(1-p,4);el2.textContent="$"+(end*e).toFixed(1)+"B";if(p<1)requestAnimationFrame(tick)})(t0)}
-const hz=$("#hero");hz.addEventListener("mousemove",e=>{const r=hz.getBoundingClientRect();hz.style.setProperty("--mx",(e.clientX-r.left)/r.width*100+"%");hz.style.setProperty("--my",(e.clientY-r.top)/r.height*100+"%")});
+const hz=$("#story");hz.addEventListener("mousemove",e=>{const r=hz.getBoundingClientRect();hz.style.setProperty("--mx",(e.clientX-r.left)/r.width*100+"%");hz.style.setProperty("--my",(e.clientY-r.top)/r.height*100+"%")});
 
 /* ===== film grain ===== */
 (function(){const g=$("#grain");if(matchMedia("(prefers-reduced-motion:reduce)").matches){g.remove();return}
   const S=180,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d"),urls=[];
   for(let f=0;f<4;f++){const img=x.createImageData(S,S);for(let i=0;i<img.data.length;i+=4){const v=Math.random()*255;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255}x.putImageData(img,0,0);urls.push("url("+c.toDataURL()+")")}
   let k=0;setInterval(()=>{g.style.backgroundImage=urls[k++%4];g.style.transform=`translate(${(k*37)%50-25}px,${(k*53)%50-25}px)`},90)})();
+/* ===== intro: light streaks rushing forward ===== */
+const REDUCED=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function intro(){return new Promise(done=>{const box=$("#intro");
+  let seen=false;try{seen=!!localStorage.getItem("nfxIntro");localStorage.setItem("nfxIntro","1")}catch(e){}
+  if(REDUCED||location.hash.length>1){box.remove();return done()}
+  const D=seen?1500:3000,cv=$("#warp"),x=cv.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2);
+  let W,H;const fit=()=>{W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr};fit();addEventListener("resize",fit);
+  const cols=["#ff2d55","#ff9f0a","#ffd60a","#30d158","#64d2ff","#0a84ff","#5e5ce6","#bf5af2","#e11d2e","#ff375f"];
+  const S=[];const mk=z=>({a:Math.random()*Math.PI*2,r:.15+Math.random()*1.9,z,len:.5+Math.random()*1.8,c:cols[Math.random()*cols.length|0],w:.5+Math.random()*1.6});
+  for(let i=0;i<(innerWidth<700?260:460);i++)S.push(mk(1+Math.random()*24));
+  let t0=null,fin=false;document.body.style.overflow="hidden";
+  const end=()=>{if(fin)return;fin=true;box.classList.add("title");setTimeout(()=>{box.classList.add("out");document.body.style.overflow="";done();setTimeout(()=>box.remove(),900)},seen?450:900)};
+  $("#skip").onclick=()=>{box.classList.add("title");fin=true;box.classList.add("out");document.body.style.overflow="";done();setTimeout(()=>box.remove(),900)};
+  function frame(t){if(!t0)t0=t;const p=Math.min((t-t0)/D,1),sp=.02+Math.pow(p,2.2)*.85,cx=W/2,cy=H/2,f=Math.min(W,H)*.55;
+    x.globalCompositeOperation="source-over";x.fillStyle=`rgba(0,0,0,${p<.72?.32-p*.18:Math.min(.95,.19+(p-.72)*2.6)})`;x.fillRect(0,0,W,H);x.globalCompositeOperation="lighter";
+    if(fin){x.globalCompositeOperation="source-over";x.fillStyle="rgba(0,0,0,.22)";x.fillRect(0,0,W,H)}else for(const s of S){s.z-=sp*(.6+s.r*.25);if(s.z<.06){Object.assign(s,mk(18+Math.random()*8))}
+      const z2=s.z+s.len*(1+sp*6),X1=cx+Math.cos(s.a)*s.r*f/s.z,Y1=cy+Math.sin(s.a)*s.r*f/s.z,X2=cx+Math.cos(s.a)*s.r*f/z2,Y2=cy+Math.sin(s.a)*s.r*f/z2;
+      x.globalAlpha=Math.min(1,(26-s.z)/8);x.strokeStyle=s.c;x.lineWidth=Math.min(s.w*dpr*(1+5/s.z),18*dpr);x.lineCap="round";
+      x.beginPath();x.moveTo(X2,Y2);x.lineTo(X1,Y1);x.stroke()}
+    x.globalAlpha=1;
+    if(p>.62&&p<.9){const k=(p-.62)/.28,R=Math.min(W,H)*(.08+k*.5),g=x.createRadialGradient(cx,cy,0,cx,cy,R);g.addColorStop(0,`rgba(255,240,240,${(1-k)*.55})`);g.addColorStop(.5,`rgba(225,29,46,${(1-k)*.25})`);g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,W,H)}
+    if(p>=.86)end();if(box.isConnected)requestAnimationFrame(frame)}
+  requestAnimationFrame(frame)})}
+
+/* ===== nav, sources, search ===== */
+const nav=$("#nav");addEventListener("scroll",()=>{nav.classList.toggle("solid",scrollY>40);$("#lHome").classList.toggle("on",scrollY<innerHeight*.6)},{passive:true});
+const sp=$("#srcPanel"),sb=$("#srcBtn");
+sb.onclick=e=>{e.stopPropagation();const o=sp.classList.toggle("on");sb.setAttribute("aria-expanded",o)};
+document.addEventListener("click",e=>{if(!sp.contains(e.target))sp.classList.remove("on");if(!$("#search").contains(e.target))closeSearch()});
+const SRC=$("#search"),SIN=$("#sIn"),SRES=$("#sRes");let IDX=[],act=-1;
+function closeSearch(){if(!SIN.value){SRC.classList.remove("open")}SRES.classList.remove("on")}
+$("#sBtn").onclick=e=>{e.stopPropagation();SRC.classList.add("open");SIN.focus();if(SIN.value)runSearch()};
+const RK={UCAN:"ucan us usa america united states canada north",EMEA:"emea europe uk middle east africa",LATAM:"latam latin america brazil mexico south",APAC:"apac asia pacific india japan korea australia"};
+function buildIndex(d){IDX=[];
+  const sec=[["ch1","Growth","Revenue every year","growth revenue sales"],["ch2","Profit","Operating margin over time","profit margin operating income earnings"],["ch3","World","Revenue by region","world region regions country global"],["ch4","Members","Paid memberships","members subscribers users memberships"],["ch5","Right now","Quarter by quarter","quarter quarterly latest now recent"],["ch6","Insights","What the numbers say","insights takeaways summary"]];
+  sec.forEach(([id,t,x,k])=>IDX.push({t,x,k:k+" "+t.toLowerCase(),go:id}));
+  d.yearly.forEach(r=>IDX.push({t:String(r.year),x:`Revenue ${B(r.rev)} · Margin ${(r.op/r.rev*100).toFixed(1)}%${r.mem?" · "+Math.round(r.mem)+"M members":""}`,k:"year "+r.year,go:"ch1",hl:"y"+r.year}));
+  d.quarterly.forEach(r=>IDX.push({t:r.q+(/fore/i.test(r.type)?" (forecast)":""),x:`Revenue ${B(r.rev)}${r.op?" · Margin "+(r.op/r.rev*100).toFixed(0)+"%":""}`,k:r.q.toLowerCase()+" "+r.q.toLowerCase().replace(" ","")+" quarter",go:"ch5",hl:"q"+r.q}));
+  const last=d.regions[d.regions.length-1],arm=Object.fromEntries(d.arm.map(a=>[a.region,a.v]));
+  ["UCAN","EMEA","LATAM","APAC"].forEach(k=>IDX.push({t:RN[k],x:`${last.year} revenue ${B(last[k])}${arm[k]?" · $"+arm[k].toFixed(2)+" per member a month":""}`,k:RK[k]+" "+k.toLowerCase(),go:"ch3",hl:"r"+k}));
+  d.insights.forEach(i=>IDX.push({t:i.t,x:i.x,k:(i.t+" "+i.x).toLowerCase(),go:"ch6"}))}
+function runSearch(){const q=SIN.value.trim().toLowerCase();act=-1;if(!q){SRES.classList.remove("on");return}
+  const toks=q.split(/\s+/),hits=IDX.filter(i=>toks.every(t=>i.k.includes(t)||i.t.toLowerCase().includes(t))).slice(0,7);
+  SRES.innerHTML=hits.length?hits.map((h,n)=>`<a data-n="${IDX.indexOf(h)}"><b>${esc(h.t)}</b><span>${esc(h.x)}</span></a>`).join(""):`<div class="empty">Nothing found for "${esc(SIN.value)}". Try 2022, Q3 2026 or Asia.</div>`;
+  SRES.classList.add("on");SRES.querySelectorAll("a").forEach(a=>a.onclick=()=>goTo(IDX[+a.dataset.n]))}
+SIN.addEventListener("input",runSearch);
+SIN.addEventListener("keydown",e=>{const items=[...SRES.querySelectorAll("a")];
+  if(e.key=="Escape"){SIN.value="";SRES.classList.remove("on");SRC.classList.remove("open");SIN.blur()}
+  if(!items.length)return;if(e.key=="ArrowDown"||e.key=="ArrowUp"){e.preventDefault();act=(act+(e.key=="ArrowDown"?1:-1)+items.length)%items.length;items.forEach((a,i)=>a.classList.toggle("act",i==act))}
+  if(e.key=="Enter"){e.preventDefault();goTo(IDX[+items[Math.max(act,0)].dataset.n])}});
+function goTo(item){SRES.classList.remove("on");SIN.blur();const sec=document.getElementById(item.go);sec.scrollIntoView({behavior:REDUCED?"auto":"smooth"});
+  setTimeout(()=>{sec.querySelectorAll(".rv").forEach(n=>n.classList.add("in"));
+    const t=item.hl&&document.querySelector(`[data-k="${CSS.escape(item.hl)}"]`);
+    if(t){t.classList.remove("flash");void t.getBoundingClientRect();t.classList.add("flash")}
+    const p=sec.querySelector(".panel,.cards");if(p&&!t){p.classList.remove("pulse");void p.offsetWidth;p.classList.add("pulse")}},700)}
+
+/* ===== profile tiles ===== */
+function tileStats(d){const Y=d.yearly,l=Y[Y.length-1],m=[...Y].reverse().find(r=>r.mem),g=d.regions[d.regions.length-1],q=d.quarterly.filter(r=>!/fore/i.test(r.type)).pop();
+  const tot=["UCAN","EMEA","LATAM","APAC"].reduce((a,k)=>a+g[k],0);
+  $("#k1").textContent=B(l.rev)+" in "+l.year;$("#k2").textContent=(l.op/l.rev*100).toFixed(1)+"% margin";$("#k3").textContent=Math.round((1-g.UCAN/tot)*100)+"% outside US";
+  $("#k4").textContent=m?Math.round(m.mem)+"M members":"";$("#k5").textContent=q?q.q+": "+B(q.rev):"";$("#k6").textContent=d.insights.length+" takeaways"}
+
 /* ===== start ===== */
 let DATA;
 function render(){const d=DATA;revChart(d.yearly);marChart(d.yearly,{year:2026,v:31.5});regChart(d.regions);armChart(d.arm);memChart(d.yearly);qChart(d.quarterly)}
-loadData().then(({d,live})=>{DATA=d;const ch=$("#src");ch.classList.toggle("live",live);ch.innerHTML=`<i></i>${live?"Live from Google Sheet":"Built-in data"}`;
-  hero(d);render();cards(d.insights);document.querySelectorAll(".rv").forEach(n=>io.observe(n));
-  setTimeout(()=>document.body.classList.add("go"),60);setTimeout(()=>document.querySelectorAll(".lb").forEach(n=>n.remove()),1900)});
+const introDone=intro();
+loadData().then(async({d,live})=>{DATA=d;const ch=$("#src");ch.classList.toggle("live",live);ch.innerHTML=`<i></i>${live?"Live from Google Sheet":"Built-in data"}`;
+  render();cards(d.insights);tileStats(d);buildIndex(d);document.querySelectorAll(".rv").forEach(n=>io.observe(n));
+  await introDone;document.body.classList.add("ready");
+  const st=$("#story");const ho=new IntersectionObserver(es=>{if(es[0].isIntersecting){hero(d);ho.disconnect()}},{threshold:.3});ho.observe(st);
+  if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}});
 let rw=mobile();addEventListener("resize",()=>{if(mobile()!==rw&&DATA){rw=mobile();render();document.querySelectorAll(".rv").forEach(n=>n.classList.add("in"))}});
 </script>
 </body>
