@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gagan — Data &amp; Portal Builder</title>
-<meta name="description" content="I turn messy operations data into smart portals, dashboards and automations. Try FleetOps, a live demo.">
+<meta name="description" content="I turn messy operations data into smart portals, dashboards and automations. Live demos: FleetOps and Netflix by the Numbers.">
 <meta property="og:title" content="Gagan — Data & Portal Builder">
 <meta property="og:description" content="Operations portals, dashboards and automations. Try the FleetOps live demo.">
 <meta property="og:image" content="/assets/fleetops-home.jpg">
@@ -61,8 +61,14 @@ h1 .ch{display:inline-block;will-change:transform;transition:color .25s}
 #nav.open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 #nav.open .burger span:nth-child(2){opacity:0;transform:scaleX(0)}
 #nav.open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.logo{font-weight:800;font-size:19px;letter-spacing:-.6px;margin-right:auto;margin-left:6px;display:flex;align-items:center}
-.logo i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:2px;align-self:flex-end;margin-bottom:5px;font-style:normal}
+.logo{font-size:18px;letter-spacing:-.5px;margin-right:auto;margin-left:6px;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.logo span{font-weight:500;color:#bdbdbd}.logo span b{font-weight:800;color:#fff}
+.logo svg{width:22px;height:22px;flex:none}
+.logo svg rect{fill:#fff;transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.logo svg rect.g{fill:var(--green)}
+.logo:hover svg rect:nth-child(1){transform:scaleY(1.35)}.logo:hover svg rect:nth-child(2){transform:scaleY(.7);transition-delay:.05s}.logo:hover svg rect:nth-child(3){transform:scaleY(1.1);transition-delay:.1s}
+.pillbtn .cnt{font-style:normal;font-size:12px;font-weight:700;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--green);color:#000;display:inline-grid;place-items:center}
+@media(max-width:350px){.logo span{display:none}}
 .soc{display:flex;gap:4px;margin-right:4px}
 .soc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#cfcfcf;transition:background .25s,color .25s,transform .3s cubic-bezier(.3,1.4,.5,1)}
 .soc a:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateY(-2px)}
@@ -126,7 +132,7 @@ h2{font-size:clamp(34px,5.2vw,64px);font-weight:800;letter-spacing:-.04em;line-h
 h2 .m{color:#5a5a5a}
 
 /* featured */
-.feat{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;margin-top:64px}
+.feat{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;margin-top:40px}
 .feat h3{font-size:34px;font-weight:700;letter-spacing:-1px;display:flex;align-items:center;gap:12px}
 .live{font-size:12px;font-weight:600;color:#000;background:var(--green);padding:5px 10px;border-radius:999px;letter-spacing:.3px}
 .feat p{color:var(--muted);line-height:1.7;margin:16px 0 22px;font-size:16px}
@@ -145,6 +151,21 @@ h2 .m{color:#5a5a5a}
 .dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
 .dots button{border:0;cursor:pointer;font:inherit;font-size:12px;color:var(--muted);background:#121212;border:1px solid #222;padding:7px 13px;border-radius:999px;transition:all .25s}
 .dots button.on{background:#fff;color:#000;border-color:#fff}
+.ptabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+.ptabs button{font:inherit;font-size:14px;font-weight:600;color:#bdbdbd;background:#101010;border:1px solid #262626;padding:11px 18px 11px 14px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:9px;transition:all .3s}
+.ptabs button i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.ptabs button:hover{color:#fff;border-color:#444}
+.ptabs button.on{background:#fff;color:#000;border-color:#fff}
+.ptabs button small{font-size:11px;font-weight:500;color:#777;margin-left:2px}
+.ptabs button.on small{color:#555}
+.feat{transition:opacity .35s ease,transform .35s ease}
+.feat.sw{opacity:0;transform:translateY(12px)}
+.tagl{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 22px}
+.tagl span{font-size:12px;color:#cfcfcf;border:1px solid #2a2a2a;border-radius:999px;padding:5px 11px}
+.socrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.socrow a{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:#ddd;border:1px solid #2a2a2a;border-radius:999px;padding:11px 18px;transition:all .25s}
+.socrow a:hover{border-color:#fff;color:#fff}
+.socrow svg{width:17px;height:17px;fill:currentColor}
 
 /* work grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:56px}
@@ -210,13 +231,14 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 <header id="nav">
   <div class="bar">
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
-    <a href="#top" class="logo">Gagan<i></i></a>
+    <a href="#top" class="logo" aria-label="datawithgagan home"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="11" width="5" height="10" rx="1.4"/><rect x="8.5" y="6" width="5" height="15" rx="1.4"/><rect class="g" x="16" y="1" width="5" height="20" rx="1.4"/></svg><span>datawith<b>gagan</b></span></a>
     <div class="soc">
     <a href="mailto:gagansingh0206@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
     <a data-link="linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="f" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
     <a data-link="github" href="#" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="f" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+    <a data-link="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="f" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.5c-2.6 0-2.9 0-3.9.1-3.4.2-5.3 2-5.5 5.5C2.5 9.1 2.5 9.4 2.5 12s0 2.9.1 3.9c.2 3.4 2 5.3 5.5 5.5 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c3.4-.2 5.3-2 5.5-5.5.1-1 .1-1.3.1-3.9s0-2.9-.1-3.9c-.2-3.4-2-5.3-5.5-5.5-1-.1-1.3-.1-3.9-.1zm0 1.7c2.5 0 2.8 0 3.8.1 2.5.1 3.7 1.3 3.8 3.8.1 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.5-1.3 3.7-3.8 3.8-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.5-.1-3.7-1.3-3.8-3.8-.1-1-.1-1.3-.1-3.8s0-2.8.1-3.8c.1-2.5 1.3-3.7 3.8-3.8 1-.1 1.3-.1 3.8-.1z"/></svg></a>
   </div>
-    <a href="/demo/fleetops/" class="pillbtn mag">Try FleetOps <span>→</span></a>
+    <a href="#work" class="pillbtn mag" id="workBtn">See my work <em class="cnt" id="pcount">2</em></a>
   </div>
   <div class="panel" id="panel">
     <nav class="links" aria-label="Sections">
@@ -250,8 +272,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
   <h1><span class="w"><span>I&nbsp;turn</span></span> <span class="w"><span style="animation-delay:.08s">messy&nbsp;data</span></span><br><span class="w m"><span style="animation-delay:.18s">into&nbsp;smart</span></span> <span class="w m"><span style="animation-delay:.26s">portals.</span></span></h1>
   <p class="lead rv">I build the tools operations teams actually use: live portals, dashboards and automated reports, straight from the spreadsheets they already have.</p>
   <div class="cta rv">
-    <a href="/demo/fleetops/" class="btn p mag">Try the live demo <span>→</span></a>
-    <a href="#work" class="btn g mag">See my work</a>
+    <a href="#work" class="btn p mag">See live projects <span>→</span></a>
+    <a href="#contact" class="btn g mag">Let's talk</a>
   </div>
   <div class="stats rv">
     <div><b data-n="14">0</b><small>years in operations data</small></div>
@@ -261,32 +283,24 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="kick rv">Featured project</div>
-  <h2 class="rv">One portal for a whole fleet.<br><span class="m">Try it yourself.</span></h2>
-  <div class="feat">
-    <div class="rv">
-      <h3>FleetOps <span class="live">LIVE DEMO</span></h3>
-      <p>A demo operations portal for fleet teams: every fuel fill, GPS kilometre and card balance in one place, checked against the fuel card company's reports. Everything you see is fictional data.</p>
-      <ul class="ticks">
-        <li>Matches thousands of fuel transactions with BPCL / IOCL reports and flags missed or wrong entries</li>
-        <li>GPS vs odometer mileage for every vehicle, with alerts when fuel is taken but the GPS shows no movement</li>
-        <li>CEO view with week, month and year trends, budget and month-end forecast</li>
-        <li>Separate views for Admin, Operations Managers, the control-room team and the CEO</li>
-      </ul>
-      <a href="/demo/fleetops/" class="btn p mag">Open FleetOps <span>→</span></a>
-      <div class="creds">One-click login on the demo: <b>Admin</b>, <b>OM</b>, <b>Agent</b> or <b>CEO</b> &middot; password <b>demo123</b></div>
+  <div class="kick rv">Featured work</div>
+  <h2 class="rv">Real tools, live demos.<br><span class="m">Click and try them.</span></h2>
+  <div class="ptabs rv" id="ptabs" role="tablist"></div>
+  <div class="feat" id="feat">
+    <div>
+      <h3><span id="pName"></span> <span class="live" id="pBadge"></span></h3>
+      <p id="pDesc"></p>
+      <div class="tagl" id="pTags"></div>
+      <ul class="ticks" id="pTicks"></ul>
+      <a href="#" class="btn p mag" id="pCta"></a>
+      <div class="creds" id="pNote"></div>
     </div>
-    <div class="rv">
+    <div>
       <div class="frame" id="frame">
-        <div class="chrome"><i></i><i></i><i></i><span id="url">fleetops · home</span></div>
-        <div class="screens" id="screens">
-          <img src="/assets/fleetops-home.jpg" alt="FleetOps home screen" class="on">
-          <img src="/assets/fleetops-recon.jpg" alt="FleetOps reconciliation" loading="lazy">
-          <img src="/assets/fleetops-gps.jpg" alt="FleetOps GPS health" loading="lazy">
-          <img src="/assets/fleetops-dash.jpg" alt="FleetOps dashboard" loading="lazy">
-        </div>
+        <div class="chrome"><i></i><i></i><i></i><span id="url"></span></div>
+        <div class="screens" id="screens"></div>
       </div>
-      <div class="dots" id="dots"><button class="on">Home</button><button>Reconciliation</button><button>GPS</button><button>Dashboard</button></div>
+      <div class="dots" id="dots"></div>
     </div>
   </div>
 
@@ -352,6 +366,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
   <h2 class="rv">Got a messy sheet?</h2>
   <p class="rv">Tell me what your team struggles with. I'll show you what it could look like.</p>
   <a href="mailto:gagansingh0206@gmail.com" class="btn p mag rv">gagansingh0206@gmail.com <span>→</span></a>
+  <div class="socrow rv">
+    <a data-link="linkedin" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>LinkedIn</a>
+    <a data-link="instagram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.5c-2.6 0-2.9 0-3.9.1-3.4.2-5.3 2-5.5 5.5C2.5 9.1 2.5 9.4 2.5 12s0 2.9.1 3.9c.2 3.4 2 5.3 5.5 5.5 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c3.4-.2 5.3-2 5.5-5.5.1-1 .1-1.3.1-3.9s0-2.9-.1-3.9c-.2-3.4-2-5.3-5.5-5.5-1-.1-1.3-.1-3.9-.1zm0 1.7c2.5 0 2.8 0 3.8.1 2.5.1 3.7 1.3 3.8 3.8.1 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.5-1.3 3.7-3.8 3.8-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.5-.1-3.7-1.3-3.8-3.8-.1-1-.1-1.3-.1-3.8s0-2.8.1-3.8c.1-2.5 1.3-3.7 3.8-3.8 1-.1 1.3-.1 3.8-.1z"/></svg>Instagram</a>
+    <a data-link="whatsapp" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+  </div>
 </div></section>
 
 <footer><span>© 2026 Gagan · datawithgagan</span><span>Built with Claude AI · hosted on Cloudflare</span></footer>
@@ -373,11 +392,37 @@ $$('[data-n]').forEach(el=>co.observe(el));
 if(fine)$$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
 // card spotlight
 $$('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
-// screenshot carousel + tilt
-const imgs=[...$$('#screens img')],dots=[...$$('#dots button')],names=['home','reconciliation','gps','dashboard'];let cur=0,timer;
-function show(i){cur=i;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));$('#url').textContent='fleetops · '+names[i]}
+// featured projects: add a new project here and it shows up as a tab
+const PROJECTS=[
+  {name:'FleetOps',sub:'Operations portal',badge:'LIVE DEMO',url:'/demo/fleetops/',cta:'Open FleetOps',host:'fleetops',
+   desc:'A demo operations portal for fleet teams: every fuel fill, GPS kilometre and card balance in one place, checked against the fuel card company\'s reports. Everything you see is fictional data.',
+   tags:['Google Apps Script','Google Sheets','Role-based login'],
+   ticks:['Matches thousands of fuel transactions with BPCL / IOCL reports and flags missed or wrong entries','GPS vs odometer mileage for every vehicle, with alerts when fuel is taken but the GPS shows no movement','CEO view with week, month and year trends, budget and month-end forecast','Separate views for Admin, Operations Managers, the control-room team and the CEO'],
+   note:'One-click login on the demo: <b>Admin</b>, <b>OM</b>, <b>Agent</b> or <b>CEO</b> &middot; password <b>demo123</b>',
+   shots:[['/assets/fleetops-home.jpg','home'],['/assets/fleetops-recon.jpg','reconciliation'],['/assets/fleetops-gps.jpg','gps'],['/assets/fleetops-dash.jpg','dashboard']]},
+  {name:'Netflix by the Numbers',sub:'Data story',badge:'LIVE',url:'/projects/netflix/',cta:'Open the data story',host:'netflix by the numbers',
+   desc:'A streaming-style data story on Netflix\'s public results from 2012 to today: revenue, profit, regions and members, with search, pop-up details and a live Google Sheet behind every number.',
+   tags:['Data storytelling','Live Google Sheet','Interactive charts'],
+   ticks:['Thirteen years of revenue and profit, taken from Netflix\'s own filings','Rows, hover previews and pop-ups that feel like a streaming app','Search any year, quarter or region and jump straight to it','Change a number in the Google Sheet and the page updates itself'],
+   note:'Independent analysis from public filings. Not affiliated with Netflix.',
+   shots:[['/assets/netflix-home.jpg','home'],['/assets/netflix-rows.jpg','rows'],['/assets/netflix-popup.jpg','details']]}
+];
+$('#pcount').textContent=PROJECTS.length;
+let P=0,cur=0,timer,imgs=[],dots=[];
+const tabs=$('#ptabs');tabs.innerHTML=PROJECTS.map((p,i)=>`<button role="tab" data-i="${i}"><i></i>${p.name}<small>${p.sub}</small></button>`).join('');
+function show(i){cur=i;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));$('#url').textContent=PROJECTS[P].host+' · '+PROJECTS[P].shots[i][1]}
 function auto(){clearInterval(timer);timer=setInterval(()=>show((cur+1)%imgs.length),3800)}
-dots.forEach((d,i)=>d.onclick=()=>{show(i);auto()});auto();
+function project(i,anim){const p=PROJECTS[i],f=$('#feat');P=i;
+  tabs.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+  const fill=()=>{$('#pName').textContent=p.name;$('#pBadge').textContent=p.badge;$('#pDesc').textContent=p.desc;
+    $('#pTags').innerHTML=p.tags.map(t=>`<span>${t}</span>`).join('');$('#pTicks').innerHTML=p.ticks.map(t=>`<li>${t}</li>`).join('');
+    const c=$('#pCta');c.href=p.url;c.innerHTML=`${p.cta} <span>→</span>`;$('#pNote').innerHTML=p.note;
+    $('#screens').innerHTML=p.shots.map((s,j)=>`<img src="${s[0]}" alt="${p.name} ${s[1]}" ${j?'loading="lazy"':''}>`).join('');
+    $('#dots').innerHTML=p.shots.map(s=>`<button>${s[1][0].toUpperCase()+s[1].slice(1)}</button>`).join('');
+    imgs=[...$$('#screens img')];dots=[...$$('#dots button')];dots.forEach((d,j)=>d.onclick=()=>{show(j);auto()});show(0);auto();f.classList.remove('sw')};
+  if(anim){f.classList.add('sw');setTimeout(fill,330)}else fill()}
+tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.i!==P)project(+b.dataset.i,true)});
+project(0,false);
 const fr=$('#frame');if(fine){fr.addEventListener('mousemove',e=>{const r=fr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fr.style.transform=`perspective(1200px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`});fr.addEventListener('mouseleave',()=>fr.style.transform='')}
 // ── hero particles: messy data that keeps turning into charts (scatter → bars → donut → globe → line) ──
 (function(){
@@ -440,7 +485,7 @@ const fr=$('#frame');if(fine){fr.addEventListener('mousemove',e=>{const r=fr.get
 
 // ── header: 3-line button morphs the glass pill open into the menu ──
 (function(){
-  const LINKS={ linkedin:'', github:'' };   // add your profile URLs here; empty = icon hidden
+  const LINKS={ linkedin:'https://www.linkedin.com/in/gagansingh0206', github:'', instagram:'' /* ready: 'https://www.instagram.com/gaggggaaaannnnnn/' */, whatsapp:'https://wa.me/918568085880?text=Hi%20Gagan%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.' };   // add your profile URLs here; empty = icon hidden
   document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u)a.href=u;else a.style.display='none'});
   const nav=document.getElementById('nav'),btn=document.getElementById('burger'),panel=document.getElementById('panel'),bar=nav.querySelector('.bar');
   const items=[...panel.querySelectorAll('.st')];
