@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gagan — Data &amp; Portal Builder</title>
+<title>Sheet 4 · Gagan — Data &amp; Portal Builder</title>
 <meta name="description" content="I turn messy operations data into smart portals, dashboards and automations. Live demos: FleetOps and Netflix by the Numbers.">
-<meta property="og:title" content="Gagan — Data & Portal Builder">
+<meta property="og:title" content="Sheet 4 · Gagan — Data & Portal Builder">
 <meta property="og:description" content="Operations portals, dashboards and automations. Try the FleetOps live demo.">
 <meta property="og:image" content="/assets/fleetops-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -127,7 +127,72 @@ h1 .m{color:#5a5a5a}
 .stats small{color:var(--muted);font-size:13px}
 
 /* section heads */
-.kick{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+.kick{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.kick .cell{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.5px;color:var(--green);border:1px solid rgba(6,193,103,.45);background:rgba(6,193,103,.06);padding:5px 7px;border-radius:4px}
+/* sheet tab logo */
+.logo.s4{gap:0;font-size:16px;letter-spacing:-.2px}
+.logo.s4 .tb{display:flex;align-items:center;gap:8px;padding:7px 12px 6px 9px;background:#151515;border:1px solid #262626;border-bottom:2px solid var(--green);border-radius:8px 8px 3px 3px;transition:background .3s}
+.logo.s4:hover .tb{background:#1c1c1c}
+.logo.s4 .gi{width:18px;height:18px;flex:none}
+.logo.s4 .gi rect{fill:#06c167!important;transform:none!important}
+.logo.s4 .nm{font-weight:600;color:#e8e8e8}
+.logo.s4 .four{display:inline-block;font-weight:800;color:var(--green);margin-left:4px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.logo.s4:hover .four{transform:rotateX(360deg)}
+.logo.s4 .ar{color:#555;font-size:12px;margin-left:8px;display:none}
+/* clock */
+.clk{font:500 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9a9a9a;margin-right:auto;margin-left:14px;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;gap:6px;align-items:center}
+.clk .s{transition:color .25s}.clk .s.t{color:var(--green)}
+.clk .ms{margin-left:-6px;color:#6f6f6f}
+.clk em{font-style:normal;font-size:10px;color:#666;border:1px solid #2c2c2c;padding:3px 5px;border-radius:4px}
+.clk.h{display:none;margin:0 0 26px;font-size:13px}
+.clk.tr{position:fixed;top:24px;right:28px;z-index:51;margin:0;padding:12px 14px;border:1px solid #232323;border-radius:999px;background:rgba(12,12,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#bdbdbd}
+@media(max-width:1180px){.clk.tr{display:none}.clk.h{display:flex}}
+/* formula bar */
+.fxbar{display:flex;align-items:stretch;max-width:560px;border:1px solid #232323;border-radius:10px;background:rgba(14,14,14,.75);backdrop-filter:blur(6px);font:500 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace;margin-bottom:28px;overflow:hidden}
+.fxbar .ref{padding:11px 14px;color:#9a9a9a;border-right:1px solid #232323;min-width:58px;text-align:center}
+.fxbar .fx{padding:11px 12px;color:var(--green);font-style:italic;border-right:1px solid #232323;font-family:Georgia,serif}
+.fxbar .ft{padding:11px 12px;color:#e8e8e8;white-space:nowrap;overflow:hidden}
+.fxbar .ft .fn{color:#7fd6a8}.fxbar .ft .ag{color:#f5c56b}
+.fxbar .cr{width:2px;background:#fff;margin:9px 0;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* cell grid near cursor */
+#cells{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s;
+ background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:100px 28px;
+ -webkit-mask:radial-gradient(220px 160px at var(--cx,-999px) var(--cy,-999px),#000,transparent 75%);mask:radial-gradient(220px 160px at var(--cx,-999px) var(--cy,-999px),#000,transparent 75%)}
+#cells.on{opacity:1}
+#csel{position:fixed;z-index:0;pointer-events:none;width:100px;height:28px;border:1.5px solid var(--green);background:rgba(6,193,103,.07);opacity:0;transition:transform .12s ease-out,opacity .3s}
+#csel.on{opacity:.9}
+#csel b{position:absolute;right:-4px;bottom:-4px;width:7px;height:7px;background:var(--green);border:1px solid #000}
+#csel i{position:absolute;left:0;top:-18px;font:600 10px ui-monospace,monospace;color:var(--green);font-style:normal}
+/* why 4 */
+.why{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:start;margin-top:44px}
+.why .story p{color:var(--muted);line-height:1.75;font-size:16px;margin-bottom:16px}
+.why .story p b{color:#fff;font-weight:600}
+.w4box{border:1px solid #232323;border-radius:16px;background:#0d0d0d;overflow:hidden}
+.w4in{display:flex;gap:10px;padding:16px;border-bottom:1px solid #1d1d1d;flex-wrap:wrap}
+.w4in input{flex:1;min-width:180px;background:#141414;border:1px solid #2a2a2a;border-radius:10px;color:#fff;font:500 16px Inter,sans-serif;padding:13px 14px;outline:0;transition:border-color .2s}
+.w4in input:focus{border-color:var(--green)}
+.w4in button{background:#fff;color:#000;border:0;border-radius:10px;font:700 14px Inter,sans-serif;padding:0 20px;cursor:pointer}
+.w4s{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px 0;font-size:12px;color:#666;align-items:center}
+.w4s button{font:500 12px Inter,sans-serif;color:#cfcfcf;background:#151515;border:1px solid #2a2a2a;border-radius:999px;padding:6px 11px;cursor:pointer}
+.w4s button:hover{border-color:#555;color:#fff}
+.sheet{margin:16px;border:1px solid #222;border-radius:8px;overflow-x:auto;font:500 14px ui-monospace,SFMono-Regular,Menlo,monospace}
+.sheet table{border-collapse:collapse;min-width:100%}
+.sheet th{background:#151515;color:#6f6f6f;font-weight:500;font-size:11px;padding:6px 0;border-right:1px solid #222;border-bottom:1px solid #222;min-width:76px}
+.sheet th:first-child,.sheet td:first-child{min-width:34px;width:34px;color:#6f6f6f;background:#151515;text-align:center;font-size:11px}
+.sheet td{border-right:1px solid #1e1e1e;border-bottom:1px solid #1e1e1e;padding:0;height:46px;text-align:center;color:#e8e8e8;white-space:nowrap}
+.sheet td span{display:inline-block;padding:0 12px;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .35s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.sheet td.in span{opacity:1;transform:none}
+.sheet td.n span{color:#f5c56b;font-weight:700}
+.sheet td.in{animation:cellflash .6s ease}
+@keyframes cellflash{0%{background:rgba(6,193,103,.25)}100%{background:transparent}}
+.sheet td.end{background:rgba(6,193,103,.12);box-shadow:inset 0 0 0 2px var(--green)}
+.sheet td.end span{color:var(--green);font-size:22px;font-weight:800}
+.w4msg{padding:0 18px 18px;color:var(--muted);font-size:14.5px;line-height:1.6;min-height:46px}
+.w4msg b{color:#fff}
+@media(max-width:900px){.why{grid-template-columns:1fr;gap:30px}}
+
+@media(pointer:coarse){#cells,#csel{display:none}}
 h2{font-size:clamp(34px,5.2vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1}
 h2 .m{color:#5a5a5a}
 
@@ -226,13 +291,13 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 </style>
 </head>
 <body>
-<div id="holo" aria-hidden="true"></div><div id="toast" role="status"></div><div id="bar"></div><div id="glow"></div><canvas id="pc" aria-hidden="true"></canvas>
+<div class="clk tr" aria-label="Current time in Mumbai"><span class="d">--</span><span class="s">--:--:--</span><span class="ms">:---</span><em>IST</em></div><div id="cells" aria-hidden="true"></div><div id="csel" aria-hidden="true"><i></i><b></b></div><div id="holo" aria-hidden="true"></div><div id="toast" role="status"></div><div id="bar"></div><div id="glow"></div><canvas id="pc" aria-hidden="true"></canvas>
 
 <header id="nav">
   <div class="bar">
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
-    <a href="#top" class="logo" aria-label="datawithgagan home"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="11" width="5" height="10" rx="1.4"/><rect x="8.5" y="6" width="5" height="15" rx="1.4"/><rect class="g" x="16" y="1" width="5" height="20" rx="1.4"/></svg><span>datawith<b>gagan</b></span></a>
-    <div class="soc">
+    <a href="#top" class="logo s4" aria-label="Sheet 4 home"><span class="tb"><svg class="gi" viewBox="0 0 18 18" aria-hidden="true"><rect x=".5" y=".5" width="17" height="17" rx="3" fill="#06c167"/><path d="M4 6.5h10M4 10h10M4 13.5h10M8 4v11" stroke="#fff" stroke-width="1.3" fill="none" opacity=".95"/></svg><span class="nm">Sheet</span><span class="four">4</span></span></a>
+<div class="soc">
     <a href="mailto:gagansingh0206@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
     <a data-link="linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="f" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
     <a data-link="github" href="#" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="f" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
@@ -242,10 +307,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
   </div>
   <div class="panel" id="panel">
     <nav class="links" aria-label="Sections">
-      <a class="st" href="#work"><em>01</em>Work</a>
-      <a class="st" href="#services"><em>02</em>Services</a>
-      <a class="st" href="#about"><em>03</em>About</a>
-      <a class="st" href="#contact"><em>04</em>Contact</a>
+      <a class="st" href="#work"><em>A1</em>Work</a>
+      <a class="st" href="#services"><em>B1</em>Services</a>
+      <a class="st" href="#about"><em>C1</em>About</a>
+      <a class="st" href="#contact"><em>D1</em>Contact</a>
     </nav>
     <div>
       <div class="pgrid">
@@ -253,7 +318,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
           <h5 class="st">My projects <b>Live</b></h5>
           <a class="pr st" href="/demo/fleetops/"><b class="dot g"></b><span>FleetOps<small>Live demo · fleet operations portal</small></span><i>→</i></a>
           <a class="pr st" href="/projects/netflix/"><b class="dot g"></b><span>Netflix by the numbers<small>Data story · revenue, profit, regions</small></span><i>→</i></a>
-          <a class="pr st" href="#top"><b class="dot g"></b><span>datawithgagan<small>This portfolio website</small></span><i>→</i></a>
+          <a class="pr st" href="#top"><b class="dot g"></b><span>Sheet 4<small>This portfolio website</small></span><i>→</i></a>
         </div>
         <div>
           <h5 class="st">Coming soon <b class="s">4</b></h5>
@@ -268,6 +333,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 </header>
 
 <section class="hero" id="top"><div class="wrap">
+  <div class="fxbar rv" aria-hidden="true"><span class="ref" id="fref">A1</span><span class="fx">fx</span><span class="ft" id="ftxt"></span><span class="cr"></span></div>
+  <span class="clk h" aria-label="Current time in Mumbai"><span class="d">--</span><span class="s">--:--:--</span><span class="ms">:---</span><em>IST</em></span>
   <div class="tag"><b></b>Open to freelance projects</div>
   <h1><span class="w"><span>I&nbsp;turn</span></span> <span class="w"><span style="animation-delay:.08s">messy&nbsp;data</span></span><br><span class="w m"><span style="animation-delay:.18s">into&nbsp;smart</span></span> <span class="w m"><span style="animation-delay:.26s">portals.</span></span></h1>
   <p class="lead rv">I build the tools operations teams actually use: live portals, dashboards and automated reports, straight from the spreadsheets they already have.</p>
@@ -283,7 +350,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="kick rv">Featured work</div>
+  <div class="kick rv"><i class="cell">A1</i>Featured work</div>
   <h2 class="rv">Real tools, live demos.<br><span class="m">Click and try them.</span></h2>
   <div class="ptabs rv" id="ptabs" role="tablist"></div>
   <div class="feat" id="feat">
@@ -304,7 +371,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
     </div>
   </div>
 
-  <div class="kick rv" style="margin-top:130px">More work</div>
+  <div class="kick rv" style="margin-top:130px"><i class="cell">A2</i>More work</div>
   <h2 class="rv">Built for real teams.<br><span class="m">Demos on the way.</span></h2>
   <div class="grid">
     <div class="card rv"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><span class="soon">Demo soon</span></div>
@@ -338,7 +405,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 </div></section>
 
 <section id="services"><div class="wrap">
-  <div class="kick rv">What I can build for you</div>
+  <div class="kick rv"><i class="cell">B1</i>What I can build for you</div>
   <h2 class="rv">From spreadsheet<br><span class="m">to something people love using.</span></h2>
   <div class="svc">
     <div class="rv"><div class="n">01</div><h4>Portals &amp; tools</h4><p>Login, roles, data entry and checks on top of Google Sheets. Fast to build, easy for your team to own.</p></div>
@@ -349,7 +416,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 
 <section id="about"><div class="wrap">
   <div class="about">
-    <div><div class="kick rv">About</div><h2 class="rv">Hi, I'm Gagan.</h2></div>
+    <div><div class="kick rv"><i class="cell">C1</i>About</div><h2 class="rv">Hi, I'm Gagan.</h2></div>
     <div>
       <p class="rv">Since 2012 I've worked with operations data: fleets, fuel, sales and collections. I like building the tools that connect the people on the ground with the people who make decisions.</p>
       <p class="s rv">Most of my tools start as a messy Excel file and one simple question: can we see this faster?</p>
@@ -361,8 +428,27 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
   </div></div>
 </div></section>
 
+<section id="why4"><div class="wrap">
+  <div class="kick rv"><i class="cell">E1</i>The name</div>
+  <h2 class="rv">Why Sheet 4?</h2>
+  <div class="why">
+    <div class="story rv">
+      <p>My work started in spreadsheets. Years of rows, formulas and late-night reports taught me everything I build today, so the name starts there: <b>Sheet</b>.</p>
+      <p>The <b>4</b> is a small piece of maths I love. Take any word and count its letters. Write that number as a word and count again. Keep going.</p>
+      <p>However you start, you always land on <b>four</b>, because four is the only number with exactly as many letters as its value. Every road leads to 4.</p>
+      <p>Try it with any word you like.</p>
+    </div>
+    <div class="w4box rv">
+      <form class="w4in" id="w4f" autocomplete="off"><input id="w4i" maxlength="60" placeholder="Type any word" aria-label="Type any word"><button type="submit">Run</button></form>
+      <div class="w4s">Try: <button data-w="Claude">Claude</button><button data-w="Netflix">Netflix</button><button data-w="Gagan">Gagan</button><button data-w="Mumbai">Mumbai</button><button data-w="Spreadsheet">Spreadsheet</button></div>
+      <div class="sheet" id="w4sheet"></div>
+      <div class="w4msg" id="w4msg">Pick a word to see it happen.</div>
+    </div>
+  </div>
+</div></section>
+
 <section class="contact" id="contact"><div class="wrap">
-  <div class="kick rv">Contact</div>
+  <div class="kick rv"><i class="cell">D1</i>Contact</div>
   <h2 class="rv">Got a messy sheet?</h2>
   <p class="rv">Tell me what your team struggles with. I'll show you what it could look like.</p>
   <a href="mailto:gagansingh0206@gmail.com" class="btn p mag rv">gagansingh0206@gmail.com <span>→</span></a>
@@ -373,7 +459,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
   </div>
 </div></section>
 
-<footer><span>© 2026 Gagan · datawithgagan</span><span>Built with Claude AI · hosted on Cloudflare</span></footer>
+<footer><span>© 2026 Sheet 4 · by Gagan</span><span>Built with Claude AI · hosted on Cloudflare</span></footer>
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
@@ -392,6 +478,47 @@ $$('[data-n]').forEach(el=>co.observe(el));
 if(fine)$$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
 // card spotlight
 $$('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+// ── live clock, IST, DD-MMM-YYYY HH:mm:ss:ms ──
+(function(){const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p=(n,l=2)=>String(n).padStart(l,'0');
+  const C=[...$$('.clk')].map(c=>({d:c.querySelector('.d'),s:c.querySelector('.s'),ms:c.querySelector('.ms')}));let last='';
+  (function tick(){const t=new Date(Date.now()+19800000),sec=`${p(t.getUTCHours())}:${p(t.getUTCMinutes())}:${p(t.getUTCSeconds())}`,d=`${p(t.getUTCDate())}-${M[t.getUTCMonth()]}-${t.getUTCFullYear()}`;
+    C.forEach(c=>{c.ms.textContent=':'+p(t.getUTCMilliseconds(),3);if(sec!==last){c.s.textContent=sec;c.d.textContent=d;c.s.classList.add('t');setTimeout(()=>c.s.classList.remove('t'),180)}});
+    last=sec;requestAnimationFrame(tick)})()})();
+// ── formula bar ──
+(function(){const F=[['A1','=PORTAL(','messy_data',')'],['B7','=AUTOMATE(','daily_reports',')'],['C3','=DASHBOARD(','live_sheet',')'],['D9','=CLEAN(','A1:Z9999',')'],['E4','=ANSWER(','"what changed?"',')']];
+  const el=$('#ftxt'),ref=$('#fref');if(!el)return;let i=0;
+  const html=(f,n)=>{const s=f[1]+f[2]+f[3],t=s.slice(0,n),a=f[1].length,b=a+f[2].length;
+    return `<span class="fn">${t.slice(0,Math.min(n,a))}</span>${n>a?`<span class="ag">${t.slice(a,Math.min(n,b))}</span>`:''}${n>b?t.slice(b):''}`};
+  function run(){const f=F[i%F.length],full=(f[1]+f[2]+f[3]).length;ref.textContent=f[0];let n=0;
+    const ty=setInterval(()=>{el.innerHTML=html(f,++n);if(n>=full){clearInterval(ty);setTimeout(()=>{let k=full;const er=setInterval(()=>{el.innerHTML=html(f,--k);if(k<=0){clearInterval(er);i++;setTimeout(run,250)}},22)},2600)}},55)}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.innerHTML=html(F[0],99)}else setTimeout(run,700)})();
+// ── spreadsheet grid near the cursor ──
+(function(){if(!fine)return;const g=$('#cells'),sel=$('#csel'),lab=sel.querySelector('i');let on=false;
+  const col=n=>{let s='';n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+  addEventListener('mousemove',e=>{g.style.setProperty('--cx',e.clientX+'px');g.style.setProperty('--cy',e.clientY+'px');
+    const cx=Math.floor(e.clientX/100),cy=Math.floor(e.clientY/28);sel.style.transform=`translate(${cx*100}px,${cy*28}px)`;
+    lab.textContent=col(cx)+(cy+1+Math.floor(scrollY/28));
+    const over=!!e.target.closest('a,button,input,.card,.frame,.w4box,#nav');sel.classList.toggle('on',!over);if(!on){on=true;g.classList.add('on')}},{passive:true});
+  document.addEventListener('mouseleave',()=>{g.classList.remove('on');sel.classList.remove('on');on=false})})();
+// ── why 4: any word ends at four ──
+(function(){const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  function words(n){if(n<20)return ONES[n];if(n<100)return TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:'');if(n<1000)return ONES[Math.floor(n/100)]+' hundred'+(n%100?' and '+words(n%100):'');
+    return words(Math.floor(n/1000))+' thousand'+(n%1000?' '+words(n%1000):'')}
+  const letters=w=>(w.match(/\p{L}/gu)||[]).length;
+  const box=$('#w4sheet'),msg=$('#w4msg'),inp=$('#w4i');let tm=[];
+  function run(word){tm.forEach(clearTimeout);tm=[];word=word.trim();if(!word)return;
+    let n=letters(word);if(!n){box.innerHTML='';msg.innerHTML='Use a word with letters in it, like <b>Mumbai</b>.';return}
+    const steps=[{v:word,n:false},{v:n,n:true}];let guard=0;
+    while(n!==4&&guard++<12){const w=words(n);steps.push({v:w,n:false});n=letters(w);steps.push({v:n,n:true})}
+    const cols=steps.length,L=i=>String.fromCharCode(65+i);
+    box.innerHTML=`<table><tr><th></th>${steps.map((_,i)=>`<th>${L(i)}</th>`).join('')}</tr><tr><td>4</td>${steps.map((s,i)=>`<td class="${s.n?'n':''}" data-i="${i}"><span>${String(s.v).replace(/[&<>]/g,'')}</span></td>`).join('')}</tr></table>`;
+    msg.innerHTML='&nbsp;';const tds=[...box.querySelectorAll('td[data-i]')];
+    tds.forEach((td,i)=>tm.push(setTimeout(()=>{td.classList.add('in');const sx=td.offsetLeft+td.offsetWidth-box.clientWidth;if(sx>box.scrollLeft)box.scrollTo({left:sx,behavior:'smooth'});
+      if(i===tds.length-1){td.classList.add('end');const hops=(steps.length-2)/2;
+        msg.innerHTML=`<b>${String(word).replace(/[&<>]/g,'')}</b> reached <b>4</b> in ${hops+1} step${hops?'s':''}. Every word ends here. Try another.`}},220+i*260)))}
+  $('#w4f').addEventListener('submit',e=>{e.preventDefault();run(inp.value)});
+  $$('.w4s button').forEach(b=>b.onclick=()=>{inp.value=b.dataset.w;run(b.dataset.w)});
+  const sec=$('#why4');let done=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!done){done=true;inp.value='Claude';run('Claude')}},{threshold:.4}).observe(sec)})();
 // featured projects: add a new project here and it shows up as a tab
 const PROJECTS=[
   {name:'FleetOps',sub:'Operations portal',badge:'LIVE DEMO',url:'/demo/fleetops/',cta:'Open FleetOps',host:'fleetops',
