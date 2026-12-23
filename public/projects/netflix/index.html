@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netflix by the numbers · datawithgagan</title>
+<meta name="description" content="An independent data story on Netflix revenue, profit, regions and members, 2012 to 2026. Built by Gagan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070707;--card:#111;--line:#232323;--ink:#f3f3f3;--mut:#8b8b8b;--red:#e11d2e;--red2:#8f0f1b;--red3:#4a0a10}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#grain{position:fixed;inset:-50px;pointer-events:none;z-index:50;opacity:.06;background-size:180px 180px}
+.lb{position:fixed;left:0;right:0;height:50vh;background:#000;z-index:60;transition:transform 1.4s cubic-bezier(.7,0,.2,1) .25s}
+.lb.t{top:0}.lb.b{bottom:0}
+body.go .lb.t{transform:translateY(-100%)}body.go .lb.b{transform:translateY(100%)}
+/* top bar */
+.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 24px));height:56px;z-index:40;display:flex;align-items:center;gap:14px;padding:0 10px 0 18px;border-radius:28px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
+.top .back{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;color:#ddd}
+.top .back:hover{color:#fff}
+.top .ttl{font-size:13px;color:var(--mut);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:12px;font-weight:600;padding:7px 12px;border-radius:20px;background:#1b1b1b;border:1px solid #2a2a2a;color:#bbb;display:flex;gap:7px;align-items:center;white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:#777}
+.chip.live i{background:#22c55e;box-shadow:0 0 10px #22c55e}
+/* hero */
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:120px max(24px,calc((100% - 1100px)/2)) 80px;overflow:hidden}
+.beam{position:absolute;inset:-20%;background:radial-gradient(40% 35% at var(--mx,70%) var(--my,40%),rgba(225,29,46,.38),transparent 70%),radial-gradient(30% 50% at 85% 110%,rgba(143,15,27,.5),transparent 70%);filter:blur(10px);transition:background .2s;pointer-events:none}
+.rays{position:absolute;right:-10%;top:-10%;width:70%;height:130%;background:repeating-linear-gradient(100deg,transparent 0 46px,rgba(225,29,46,.06) 46px 48px);mask:radial-gradient(60% 60% at 60% 40%,#000,transparent 75%);-webkit-mask:radial-gradient(60% 60% at 60% 40%,#000,transparent 75%);animation:drift 14s linear infinite;pointer-events:none}
+@keyframes drift{to{background-position:480px 0}}
+.eyebrow{font-size:12px;letter-spacing:.32em;color:var(--red);font-weight:700;text-transform:uppercase;position:relative}
+.hero h1{position:relative;font-size:clamp(44px,8.4vw,118px);line-height:.92;letter-spacing:-.045em;font-weight:900;margin:22px 0 26px}
+.hero h1 .o{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.5)}
+.big{position:relative;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.big .n{font-size:clamp(56px,11vw,150px);font-weight:900;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,#fff 30%,#ff6b77);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.big .l{color:var(--mut);font-size:15px;max-width:240px;line-height:1.5}
+.trio{position:relative;display:flex;gap:44px;margin-top:44px;flex-wrap:wrap}
+.trio div b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.trio div span{font-size:13px;color:var(--mut)}
+.cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:#666;text-transform:uppercase}
+.cue:after{content:"";display:block;width:1px;height:40px;margin:10px auto 0;background:linear-gradient(var(--red),transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* chapters */
+.ch{padding:110px max(24px,calc((100% - 1100px)/2));position:relative;border-top:1px solid #151515}
+.ch .num{position:absolute;right:max(24px,calc((100% - 1100px)/2));top:70px;font-size:clamp(90px,16vw,200px);font-weight:900;color:transparent;-webkit-text-stroke:1px #1f1f1f;letter-spacing:-.06em;pointer-events:none;line-height:1}
+.ch h2{font-size:clamp(32px,5vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.02;max-width:760px;position:relative}
+.ch h2 em{font-style:normal;color:var(--red)}
+.ch .lede{color:#a5a5a5;font-size:17px;line-height:1.6;max-width:620px;margin:18px 0 40px;position:relative}
+.panel{background:linear-gradient(180deg,#121212,#0c0c0c);border:1px solid var(--line);border-radius:22px;padding:26px 26px 18px;position:relative}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#aaa;margin-bottom:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:#7d7d7d;font-size:13px;font-family:Inter,sans-serif}
+.chart .val{fill:#e9e9e9;font-weight:700}
+.chart .grid{stroke:#1d1d1d}
+.bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.hb{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .bar{transform:scaleY(1)}.in .hb{transform:scaleX(1)}
+.fade{opacity:0;transition:opacity .6s ease}.in .fade{opacity:1}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.5,0,.2,1)}
+.in .draw{stroke-dashoffset:0}
+.hit{fill:transparent;cursor:pointer}
+.hit:hover+g .bar,.col:hover .bar{filter:brightness(1.3)}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.panel h4{font-size:13px;color:#aaa;font-weight:600;margin-bottom:14px;letter-spacing:.02em}
+.note{font-size:12.5px;color:#6f6f6f;margin-top:12px;line-height:1.5}
+/* tooltip */
+#tip{position:fixed;z-index:45;pointer-events:none;background:rgba(14,14,14,.92);border:1px solid #2c2c2c;backdrop-filter:blur(12px);border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.55;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;min-width:150px}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font-size:14px;margin-bottom:2px}
+#tip span{color:#999}
+/* insights */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#101010;border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s,border-color .3s}
+.card.in{opacity:1;transform:none}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(240px 160px at var(--x,50%) var(--y,0%),rgba(225,29,46,.18),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover{border-color:#3a1218}.card:hover:before{opacity:1}
+.card small{color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em}
+.card h3{font-size:21px;letter-spacing:-.02em;margin:10px 0 8px;position:relative}
+.card p{color:#a0a0a0;font-size:14.5px;line-height:1.6;position:relative}
+footer{padding:70px max(24px,calc((100% - 1100px)/2)) 60px;border-top:1px solid #151515;color:#777;font-size:13.5px;line-height:1.8}
+footer b{color:#ddd}
+footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+@media (max-width:820px){.grid2,.cards{grid-template-columns:1fr}.top .ttl{display:none}.panel{padding:18px 14px 12px}.ch{padding:84px 20px}.trio{gap:26px}.chart text{font-size:19px}.wide text{font-size:30px!important}}
+@media (prefers-reduced-motion:reduce){.bar,.hb,.draw,.card,.fade{transition:none!important}.rays{animation:none}.lb{display:none}}
+</style>
+</head>
+<body>
+<div class="lb t"></div><div class="lb b"></div>
+<div id="grain"></div>
+<div id="tip"></div>
+
+<nav class="top">
+  <a class="back" href="/">← datawithgagan</a>
+  <span class="ttl">Netflix by the numbers · an independent data story</span>
+  <span class="chip" id="src"><i></i>Loading data</span>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="beam"></div><div class="rays"></div>
+  <span class="eyebrow">A data story · 2012 to 2026</span>
+  <h1>Netflix<br><span class="o">by the numbers.</span></h1>
+  <div class="big"><span class="n" id="bigN">$0.0B</span><span class="l" id="bigL">revenue in 2025, up from $3.6B in 2012</span></div>
+  <div class="trio">
+    <div><b id="t1">–</b><span>paid members</span></div>
+    <div><b id="t2">–</b><span>operating margin</span></div>
+    <div><b id="t3">–</b><span>growth since 2012</span></div>
+  </div>
+  <span class="cue">Scroll</span>
+</section>
+
+<section class="ch">
+  <span class="num">01</span>
+  <h2>Thirteen years. <em>Not one year</em> of falling revenue.</h2>
+  <p class="lede">Every bar is a year of revenue. The darker part inside is operating profit, the money left after running the business. Hover any year for the details.</p>
+  <div class="panel rv">
+    <div class="legend"><span><i style="background:var(--red)"></i>Revenue</span><span><i style="background:#5a0b13"></i>Operating profit</span></div>
+    <svg class="chart wide" id="cRev"></svg>
+  </div>
+</section>
+
+<section class="ch">
+  <span class="num">02</span>
+  <h2>Growth first. <em>Profit</em> followed.</h2>
+  <p class="lede">For years Netflix kept almost nothing from each dollar and spent it on shows and new countries. Then the margin climbed, from about 1% to nearly 30%.</p>
+  <div class="panel rv">
+    <div class="legend"><span><i style="background:var(--red)"></i>Operating margin</span><span><i style="background:transparent;border:1.5px dashed #888"></i>2026 target</span></div>
+    <svg class="chart wide" id="cMar"></svg>
+  </div>
+</section>
+
+<section class="ch">
+  <span class="num">03</span>
+  <h2>The world <em>pays the bills.</em></h2>
+  <p class="lede" id="worldLede">Netflix splits the world into four regions. The US and Canada is still the biggest, but most of the money now comes from everywhere else.</p>
+  <div class="grid2">
+    <div class="panel rv">
+      <h4>Revenue by region, US$ billions</h4>
+      <div class="legend" id="regLeg"></div>
+      <svg class="chart" id="cReg"></svg>
+    </div>
+    <div class="panel rv">
+      <h4>Monthly revenue per member, 2024</h4>
+      <svg class="chart" id="cArm"></svg>
+      <p class="note">Same service, very different prices. A member in the US and Canada is worth more than twice one in Asia-Pacific.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch">
+  <span class="num">04</span>
+  <h2>A quarter of a billion, <em>then more.</em></h2>
+  <p class="lede">Paid memberships at the end of each year. After 2024 Netflix stopped reporting members every quarter, so 2025 is the year-end milestone it shared.</p>
+  <div class="panel rv"><svg class="chart wide" id="cMem"></svg></div>
+</section>
+
+<section class="ch">
+  <span class="num">05</span>
+  <h2>Right now: <em>quarter by quarter.</em></h2>
+  <p class="lede">The last three years, one quarter at a time, with the operating margin on top. The outlined bar is Netflix's own forecast for the current quarter.</p>
+  <div class="panel rv">
+    <div class="legend"><span><i style="background:var(--red)"></i>Revenue</span><span><i style="background:transparent;border:1.5px dashed #888"></i>Forecast</span></div>
+    <svg class="chart wide" id="cQ"></svg>
+  </div>
+</section>
+
+<section class="ch">
+  <span class="num">06</span>
+  <h2>What the numbers <em>say.</em></h2>
+  <p class="lede">The takeaways, in one line each.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<footer>
+  <div class="row">
+    <div><b>Netflix by the numbers</b><br>An independent analysis by Gagan, built with Claude AI.<br>Not affiliated with or endorsed by Netflix.</div>
+    <div>Sources: Netflix 10-K filings and quarterly shareholder letters.<br>US$, as reported. Q4 2026 is Netflix's own forecast.<br><a href="/" style="color:#ddd">← Back to datawithgagan</a></div>
+  </div>
+</footer>
+
+<script>
+/* ===== Data: Google Sheet first, built-in copy as backup ===== */
+const SHEET_ID = ""; // paste the Google Sheet ID here
+const BACKUP = {"yearly":[{"year":2012,"rev":3609,"op":50,"net":17,"mem":null},{"year":2013,"rev":4375,"op":228,"net":112,"mem":null},{"year":2014,"rev":5505,"op":403,"net":267,"mem":null},{"year":2015,"rev":6780,"op":306,"net":123,"mem":null},{"year":2016,"rev":8831,"op":380,"net":187,"mem":null},{"year":2017,"rev":11693,"op":839,"net":559,"mem":null},{"year":2018,"rev":15794,"op":1605,"net":1211,"mem":139.26},{"year":2019,"rev":20156,"op":2604,"net":1867,"mem":167.09},{"year":2020,"rev":24996,"op":4585,"net":2761,"mem":203.66},{"year":2021,"rev":29698,"op":6195,"net":5116,"mem":221.84},{"year":2022,"rev":31616,"op":5633,"net":4492,"mem":230.75},{"year":2023,"rev":33723,"op":6954,"net":5408,"mem":260.28},{"year":2024,"rev":39001,"op":10418,"net":8712,"mem":301.63},{"year":2025,"rev":45183,"op":13327,"net":10981,"mem":325.0}],"quarterly":[{"q":"Q1 2024","rev":9370,"op":2633,"type":"Actual"},{"q":"Q2 2024","rev":9559,"op":2603,"type":"Actual"},{"q":"Q3 2024","rev":9825,"op":2909,"type":"Actual"},{"q":"Q4 2024","rev":10247,"op":2273,"type":"Actual"},{"q":"Q1 2025","rev":10543,"op":3347,"type":"Actual"},{"q":"Q2 2025","rev":11079,"op":3775,"type":"Actual"},{"q":"Q3 2025","rev":11510,"op":3248,"type":"Actual"},{"q":"Q4 2025","rev":12051,"op":2957,"type":"Actual"},{"q":"Q1 2026","rev":12250,"op":3957,"type":"Actual"},{"q":"Q2 2026","rev":12560,"op":4190,"type":"Actual"},{"q":"Q3 2026","rev":12870,"op":4460,"type":"Actual"},{"q":"Q4 2026","rev":13440,"op":null,"type":"Forecast"}],"regions":[{"year":2023,"UCAN":14874,"EMEA":10556,"LATAM":4446,"APAC":3763},{"year":2024,"UCAN":17359,"EMEA":12387,"LATAM":4840,"APAC":4415},{"year":2025,"UCAN":19957,"EMEA":14515,"LATAM":5358,"APAC":5354}],"arm":[{"region":"UCAN","v":17.2},{"region":"EMEA","v":10.96},{"region":"LATAM","v":8.24},{"region":"APAC","v":7.29}],"insights":[{"t":"12.5x in 13 years","x":"Revenue grew from $3.6B in 2012 to $45.2B in 2025, and kept growing every single year."},{"t":"Profit caught up","x":"Operating margin went from about 1% to nearly 30%. Growth first, profit later, and it worked."},{"t":"2022 was the only stumble","x":"Operating profit fell 9% in 2022. The ads plan and paid sharing brought growth back."},{"t":"The world pays the bills","x":"56% of 2025 revenue came from outside the US and Canada."},{"t":"Same show, different price","x":"A US and Canada member brought in $17.20 a month in 2024, an Asia-Pacific member $7.29."},{"t":"Ads are the new engine","x":"Ad revenue passed $1.5B in 2025, and Netflix expects about $2.7B in 2026."}]};
+
+function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){r.push(f);f=""}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=""}else f+=c}
+  if(f!==""||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()!==""))}
+const num=v=>{if(v==null)return null;const s=String(v).replace(/[$,\s]/g,"");if(s==="")return null;const n=+s;return isFinite(n)?n:null};
+async function tab(name){const u=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}&_=${Date.now()}`;
+  const r=await fetch(u);if(!r.ok)throw new Error(name);return parseCSV(await r.text()).slice(1)}
+async function loadData(){
+  if(!SHEET_ID)return {d:BACKUP,live:false};
+  try{
+    const [y,q,g,a,ins]=await Promise.all(["Yearly","Quarterly","Regions","RevenuePerMember","Insights"].map(tab));
+    const d={yearly:y.map(r=>({year:num(r[0]),rev:num(r[1]),op:num(r[2]),net:num(r[3]),mem:num(r[4])})).filter(r=>r.year&&r.rev),
+      quarterly:q.map(r=>({q:r[0].trim(),rev:num(r[1]),op:num(r[2]),type:(r[3]||"Actual").trim()})).filter(r=>r.q&&r.rev),
+      regions:g.map(r=>({year:num(r[0]),UCAN:num(r[1]),EMEA:num(r[2]),LATAM:num(r[3]),APAC:num(r[4])})).filter(r=>r.year&&r.UCAN),
+      arm:a.map(r=>({region:r[0].trim(),v:num(r[1])})).filter(r=>r.region&&r.v),
+      insights:ins.map(r=>({t:r[0],x:r[1]})).filter(r=>r.t)};
+    if(d.yearly.length<3||!d.quarterly.length||!d.regions.length)throw new Error("short");
+    if(!d.arm.length)d.arm=BACKUP.arm; if(!d.insights.length)d.insights=BACKUP.insights;
+    return {d,live:true};
+  }catch(e){console.log("Sheet not reachable, using built-in data",e);return {d:BACKUP,live:false}}
+}
+
+/* ===== helpers ===== */
+const $=s=>document.querySelector(s);
+const B=m=>"$"+(m/1000).toFixed(m>=10000?1:m>=1000?1:2)+"B";
+const yy=y=>"’"+String(y).slice(2);
+const NS="http://www.w3.org/2000/svg";
+function el(tag,at,parent,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e}
+const tip=$("#tip");
+function bindTip(node,html){node.addEventListener("mousemove",e=>{tip.innerHTML=html;tip.classList.add("on");
+  const w=tip.offsetWidth,x=e.clientX+16+w>innerWidth?e.clientX-w-16:e.clientX+16;tip.style.left=x+"px";tip.style.top=(e.clientY-10-tip.offsetHeight)+"px"});
+  node.addEventListener("mouseleave",()=>tip.classList.remove("on"))}
+const mobile=()=>innerWidth<820;
+const delay=(n,i,step=.045)=>n.style.transitionDelay=(i*step)+"s";
+
+/* ===== 01 revenue ===== */
+function revChart(Y){const s=$("#cRev");s.innerHTML="";const W=1000,H=mobile()?560:430,T=40,Bm=40,L=8,R=8;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const max=Math.max(...Y.map(r=>r.rev))*1.12,n=Y.length,slot=(W-L-R)/n,bw=slot*.62,h=v=>(H-T-Bm)*v/max;
+  for(let i=1;i<=4;i++){const yv=H-Bm-(H-T-Bm)*i/4;el("line",{x1:0,x2:W,y1:yv,y2:yv,class:"grid"},s)}
+  const ev={2016:"Goes global",2020:"Lockdown boom",2022:"Ads plan",2023:"Paid sharing"};
+  Y.forEach((r,i)=>{const x=L+i*slot+(slot-bw)/2,g=el("g",{class:"col"},s);
+    const b=el("rect",{x,y:H-Bm-h(r.rev),width:bw,height:h(r.rev),rx:4,fill:"url(#gr)",class:"bar"},g);delay(b,i);
+    if(r.op>0){const o=el("rect",{x:x+bw*.2,y:H-Bm-h(r.op),width:bw*.6,height:h(r.op),rx:3,fill:"#5a0b13",class:"bar"},g);delay(o,i+3)}
+    if(!mobile()||i%3==(n-1)%3){const t=el("text",{x:x+bw/2,y:H-Bm-h(r.rev)-10,"text-anchor":"middle",class:"val fade"},g,B(r.rev).replace("$",""));delay(t,i+6)}
+    if(!mobile()||i%2==(n-1)%2)el("text",{x:x+bw/2,y:H-12,"text-anchor":"middle"},g,yy(r.year));
+    if(ev[r.year]&&!mobile()){const yT=H-Bm-h(r.rev)-38;const m=el("g",{class:"fade"},g);delay(m,i+10);
+      el("line",{x1:x+bw/2,x2:x+bw/2,y1:yT+6,y2:yT+16,stroke:"#e11d2e","stroke-width":1.5},m);
+      el("text",{x:x+bw/2,y:yT,"text-anchor":"middle",style:"fill:#e11d2e;font-size:12px;font-weight:700"},m,ev[r.year])}
+    const prev=Y[i-1],gr=prev?((r.rev/prev.rev-1)*100).toFixed(0)+"% vs last year":"Starting point";
+    const hit=el("rect",{x:L+i*slot,y:T-30,width:slot,height:H-T+30-Bm+20,class:"hit"},s);
+    bindTip(hit,`<b>${r.year}</b>Revenue ${B(r.rev)}<br>Operating profit ${B(r.op)}<br><span>${gr}</span>`)});
+  const d=el("defs",{},s),lg=el("linearGradient",{id:"gr",x1:0,y1:0,x2:0,y2:1},d);
+  el("stop",{offset:0,"stop-color":"#ff3b4a"},lg);el("stop",{offset:1,"stop-color":"#9e1220"},lg)}
+
+/* ===== 02 margin ===== */
+function marChart(Y,target){const s=$("#cMar");s.innerHTML="";const W=1000,H=mobile()?560:380,T=50,Bm=50,L=mobile()?80:50,R=mobile()?70:40;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const pts=Y.map(r=>({x:r.year,v:r.op/r.rev*100}));const all=[...pts];if(target)all.push({x:target.year,v:target.v});
+  const x0=all[0].x,x1=all[all.length-1].x,max=Math.ceil(Math.max(...all.map(p=>p.v))/10)*10+5;
+  const X=x=>L+(W-L-R)*(x-x0)/(x1-x0),Yp=v=>H-Bm-(H-T-Bm)*v/max;
+  for(let v=0;v<=max;v+=mobile()?20:10){el("line",{x1:L,x2:W-R,y1:Yp(v),y2:Yp(v),class:"grid"},s);el("text",{x:L-12,y:Yp(v)+4,"text-anchor":"end"},s,v+"%")}
+  const d=el("defs",{},s),lg=el("linearGradient",{id:"ga",x1:0,y1:0,x2:0,y2:1},d);
+  el("stop",{offset:0,"stop-color":"rgba(225,29,46,.35)"},lg);el("stop",{offset:1,"stop-color":"rgba(225,29,46,0)"},lg);
+  const line=pts.map((p,i)=>(i?"L":"M")+X(p.x).toFixed(1)+","+Yp(p.v).toFixed(1)).join("");
+  el("path",{d:line+`L${X(pts[pts.length-1].x)},${H-Bm}L${X(pts[0].x)},${H-Bm}Z`,fill:"url(#ga)",class:"fade"},s);
+  el("path",{d:line,fill:"none",stroke:"#e11d2e","stroke-width":3.5,"stroke-linejoin":"round",pathLength:1,class:"draw"},s);
+  if(target){const l=pts[pts.length-1];el("path",{d:`M${X(l.x)},${Yp(l.v)}L${X(target.year)},${Yp(target.v)}`,stroke:"#888","stroke-width":2,"stroke-dasharray":"6 6",fill:"none",class:"fade"},s);
+    el("circle",{cx:X(target.year),cy:Yp(target.v),r:7,fill:"#070707",stroke:"#bbb","stroke-width":2,class:"fade"},s);
+    el("text",{x:X(target.year),y:Yp(target.v)-16,"text-anchor":"middle",class:"val fade"},s,target.v.toFixed(1)+"%")}
+  pts.forEach((p,i)=>{const show=!mobile()||i%3==(pts.length-1)%3;if(show)el("text",{x:X(p.x),y:H-12,"text-anchor":"middle"},s,yy(p.x));
+    const c=el("circle",{cx:X(p.x),cy:Yp(p.v),r:i==pts.length-1?7:4.5,fill:i==pts.length-1?"#e11d2e":"#070707",stroke:"#e11d2e","stroke-width":2.5,class:"fade"},s);delay(c,i,.12);
+    const hit=el("rect",{x:X(p.x)-(W-L-R)/(x1-x0)/2,y:T-20,width:(W-L-R)/(x1-x0),height:H-T,class:"hit"},s);
+    bindTip(hit,`<b>${p.x}</b>Operating margin ${p.v.toFixed(1)}%<br><span>${(p.v).toFixed(0)} cents kept from every $1</span>`)});
+  if(target)el("text",{x:X(target.year),y:H-12,"text-anchor":"middle"},s,yy(target.year));
+  const l=pts[pts.length-1];el("text",{x:X(l.x)-14,y:Yp(l.v)-16,"text-anchor":"end",class:"val fade",style:mobile()?"":"font-size:20px"},s,l.v.toFixed(1)+"%")}
+
+/* ===== 03 regions ===== */
+const RC={UCAN:"#e11d2e",EMEA:"#9e1220",LATAM:"#5c5c5c",APAC:"#b9b9b9"};
+const RN={UCAN:"US & Canada",EMEA:"Europe, Middle East & Africa",LATAM:"Latin America",APAC:"Asia-Pacific"};
+function regChart(G){const s=$("#cReg");s.innerHTML="";const keys=["UCAN","EMEA","LATAM","APAC"];
+  $("#regLeg").innerHTML=keys.map(k=>`<span><i style="background:${RC[k]}"></i>${k}</span>`).join("");
+  const W=600,H=mobile()?520:400,T=30,Bm=40;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const tot=r=>keys.reduce((a,k)=>a+(r[k]||0),0),max=Math.max(...G.map(tot))*1.12,n=G.length,slot=W/n,bw=Math.min(120,slot*.55),h=v=>(H-T-Bm)*v/max;
+  G.forEach((r,i)=>{const x=i*slot+(slot-bw)/2;let y=H-Bm;keys.forEach((k,j)=>{const hh=h(r[k]||0);y-=hh;
+      const b=el("rect",{x,y:y+1,width:bw,height:Math.max(hh-2,0),rx:3,fill:RC[k],class:"bar"},s);delay(b,i*4+j,.08);
+      const pc=((r[k]/tot(r))*100).toFixed(0);bindTip(b,`<b>${RN[k]} · ${r.year}</b>${B(r[k])}<br><span>${pc}% of total</span>`)});
+    el("text",{x:x+bw/2,y:y-10,"text-anchor":"middle",class:"val fade"},s,B(tot(r)));el("text",{x:x+bw/2,y:H-12,"text-anchor":"middle"},s,r.year)});
+  const last=G[G.length-1],out=((1-last.UCAN/tot(last))*100).toFixed(0);
+  $("#worldLede").innerHTML=`Netflix splits the world into four regions. The US and Canada is still the biggest, but in ${last.year} <b style="color:#fff">${out}%</b> of the money came from everywhere else.`}
+function armChart(A){const s=$("#cArm");s.innerHTML="";const W=500,row=mobile()?84:70,H=A.length*row;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const max=Math.max(...A.map(a=>a.v));A.forEach((a,i)=>{const y=i*row,w=(W-90)*a.v/max;
+    el("text",{x:0,y:y+18},s,RN[a.region]||a.region);
+    const b=el("rect",{x:0,y:y+28,width:w,height:mobile()?26:20,rx:5,fill:RC[a.region]||"#e11d2e",class:"hb"},s);delay(b,i,.12);
+    el("text",{x:w+10,y:y+(mobile()?48:43),class:"val fade"},s,"$"+a.v.toFixed(2))})}
+
+/* ===== 04 members ===== */
+function memChart(Y){const M=Y.filter(r=>r.mem);const s=$("#cMem");s.innerHTML="";if(!M.length)return;const W=1000,H=mobile()?520:360,T=40,Bm=40;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const max=Math.max(...M.map(r=>r.mem))*1.15,slot=W/M.length,bw=slot*.6,h=v=>(H-T-Bm)*v/max;
+  M.forEach((r,i)=>{const x=i*slot+(slot-bw)/2,last=i==M.length-1;
+    const b=el("rect",{x,y:H-Bm-h(r.mem),width:bw,height:h(r.mem),rx:5,fill:last?"url(#gm)":"#2a2a2a",class:"bar"},s);delay(b,i,.08);
+    if(!mobile()||i%2==(M.length-1)%2)el("text",{x:x+bw/2,y:H-Bm-h(r.mem)-12,"text-anchor":"middle",class:"val fade"},s,Math.round(r.mem)+"M");
+    el("text",{x:x+bw/2,y:H-12,"text-anchor":"middle"},s,mobile()?yy(r.year):r.year);
+    const p=M[i-1];bindTip(b,`<b>${r.year}</b>${r.mem.toFixed(1)}M paid members<br><span>${p?"+"+(r.mem-p.mem).toFixed(1)+"M in the year":"First year shown"}</span>`)});
+  const d=el("defs",{},s),lg=el("linearGradient",{id:"gm",x1:0,y1:0,x2:0,y2:1},d);el("stop",{offset:0,"stop-color":"#ff3b4a"},lg);el("stop",{offset:1,"stop-color":"#9e1220"},lg)}
+
+/* ===== 05 quarterly ===== */
+function qChart(Q){const s=$("#cQ");s.innerHTML="";const W=1000,H=mobile()?600:400,T=56,Bm=mobile()?70:46;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const max=Math.max(...Q.map(r=>r.rev))*1.1,slot=W/Q.length,bw=slot*.6,h=v=>(H-T-Bm)*v/max;
+  Q.forEach((r,i)=>{const x=i*slot+(slot-bw)/2,fc=/fore/i.test(r.type);
+    const b=el("rect",{x,y:H-Bm-h(r.rev),width:bw,height:h(r.rev),rx:4,fill:fc?"transparent":(r.q.endsWith(Q[Q.length-1].q.split(" ")[1])?"#e11d2e":"#6b0e17"),stroke:fc?"#999":"none","stroke-width":fc?2:0,"stroke-dasharray":fc?"6 5":"",class:"bar"},s);delay(b,i,.06);
+    if(r.op){if(!mobile()||i%2==(Q.length-2)%2){const m=(r.op/r.rev*100).toFixed(0)+"%";el("text",{x:x+bw/2,y:H-Bm-h(r.rev)-12,"text-anchor":"middle",class:"val fade",style:mobile()?"":"font-size:13px"},s,m)}}
+    else el("text",{x:x+bw/2,y:H-Bm-h(r.rev)-12,"text-anchor":"middle",class:"fade",style:"font-size:12px"},s,"est.");
+    const [qq,yr]=r.q.split(" ");el("text",{x:x+bw/2,y:H-Bm+(mobile()?34:22),"text-anchor":"middle"},s,qq);if(qq=="Q1"||i==0)el("text",{x:x+bw/2,y:H-Bm+(mobile()?66:42),"text-anchor":"middle",style:"fill:#555"},s,yr);
+    bindTip(b,`<b>${r.q}${fc?" · forecast":""}</b>Revenue ${B(r.rev)}${r.op?`<br>Operating profit ${B(r.op)}<br><span>Margin ${(r.op/r.rev*100).toFixed(1)}%</span>`:"<br><span>Netflix's own forecast</span>"}`)})}
+
+/* ===== insights ===== */
+function cards(I){const c=$("#cards");c.innerHTML=I.map((x,i)=>`<div class="card"><small>${String(i+1).padStart(2,"0")}</small><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p></div>`).join("");
+  c.querySelectorAll(".card").forEach((k,i)=>{k.style.transitionDelay=(i%3*.1)+"s";k.addEventListener("mousemove",e=>{const r=k.getBoundingClientRect();k.style.setProperty("--x",e.clientX-r.left+"px");k.style.setProperty("--y",e.clientY-r.top+"px")});io.observe(k)})}
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+/* ===== reveal on scroll ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.25});
+
+/* ===== hero ===== */
+function hero(d){const Y=d.yearly,l=Y[Y.length-1],f=Y[0],m=[...Y].reverse().find(r=>r.mem);
+  $("#bigL").textContent=`revenue in ${l.year}, up from ${B(f.rev)} in ${f.year}`;
+  $("#t1").textContent=m?Math.round(m.mem)+"M":"–";$("#t2").textContent=(l.op/l.rev*100).toFixed(1)+"%";$("#t3").textContent=(l.rev/f.rev).toFixed(1)+"x";
+  const end=l.rev/1000,el2=$("#bigN"),t0=performance.now()+900,dur=2200;
+  (function tick(t){const p=Math.min(Math.max((t-t0)/dur,0),1),e=1-Math.pow(1-p,4);el2.textContent="$"+(end*e).toFixed(1)+"B";if(p<1)requestAnimationFrame(tick)})(t0)}
+const hz=$("#hero");hz.addEventListener("mousemove",e=>{const r=hz.getBoundingClientRect();hz.style.setProperty("--mx",(e.clientX-r.left)/r.width*100+"%");hz.style.setProperty("--my",(e.clientY-r.top)/r.height*100+"%")});
+
+/* ===== film grain ===== */
+(function(){const g=$("#grain");if(matchMedia("(prefers-reduced-motion:reduce)").matches){g.remove();return}
+  const S=180,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d"),urls=[];
+  for(let f=0;f<4;f++){const img=x.createImageData(S,S);for(let i=0;i<img.data.length;i+=4){const v=Math.random()*255;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255}x.putImageData(img,0,0);urls.push("url("+c.toDataURL()+")")}
+  let k=0;setInterval(()=>{g.style.backgroundImage=urls[k++%4];g.style.transform=`translate(${(k*37)%50-25}px,${(k*53)%50-25}px)`},90)})();
+/* ===== start ===== */
+let DATA;
+function render(){const d=DATA;revChart(d.yearly);marChart(d.yearly,{year:2026,v:31.5});regChart(d.regions);armChart(d.arm);memChart(d.yearly);qChart(d.quarterly)}
+loadData().then(({d,live})=>{DATA=d;const ch=$("#src");ch.classList.toggle("live",live);ch.innerHTML=`<i></i>${live?"Live from Google Sheet":"Built-in data"}`;
+  hero(d);render();cards(d.insights);document.querySelectorAll(".rv").forEach(n=>io.observe(n));
+  setTimeout(()=>document.body.classList.add("go"),60);setTimeout(()=>document.querySelectorAll(".lb").forEach(n=>n.remove()),1900)});
+let rw=mobile();addEventListener("resize",()=>{if(mobile()!==rw&&DATA){rw=mobile();render();document.querySelectorAll(".rv").forEach(n=>n.classList.add("in"))}});
+</script>
+</body>
+</html>
