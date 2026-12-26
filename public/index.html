@@ -394,6 +394,10 @@ h2 .m{color:#5a5a5a}
 .ai .chip svg{width:15px;height:15px}
 .ai blockquote{font-size:clamp(22px,2.3vw,30px);line-height:1.45;font-weight:600;letter-spacing:-.6px;color:#eee}
 .ai blockquote em{font-style:normal;color:var(--green)}
+.cl{color:#D97757!important}
+.ai blockquote .cl,.ai blockquote .cl .hw{color:#D97757!important}
+.ai blockquote .cl .hw:not(.on){opacity:.4}
+.cchip{background:rgba(217,119,87,.1)!important;border:1px solid rgba(217,119,87,.45)!important;color:#f0d9cf!important}
 .flow{display:grid;gap:14px}
 .flow div{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px 24px;transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
 .flow div:hover{border-color:#333;transform:translateX(6px)}
@@ -535,11 +539,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 <section id="ai"><div class="wrap">
   <div class="ai">
     <div>
-      <div class="chip rv"><svg viewBox="0 0 24 24" fill="#000"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>Built with Claude AI</div>
+      <div class="chip cchip rv"><svg viewBox="0 0 24 24" fill="#D97757"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>Built with <span class="cl">Claude AI</span></div>
       <h2 class="rv">Honest about<br><span class="m">how I build.</span></h2>
     </div>
     <div>
-      <blockquote class="rv">I'm not a software developer. Everything on this site, FleetOps included, was built with <em>Claude AI</em> as my coding partner. I bring the problem and the data. Claude helps me write the code.</blockquote>
+      <blockquote class="rv">I'm not a software developer. Everything on this site, FleetOps included, was built with <em class="cl">Claude AI</em> as my coding partner. I bring the problem and the data. <span class="cl">Claude</span> helps me write the code.</blockquote>
       <div class="flow" style="margin-top:34px">
         <div class="rv"><b>The usual way</b><p>Pay a monthly subscription for every tool and AI agent that runs your reports, checks and dashboards. The bill keeps coming every month.</p></div>
         <div class="rv"><b>My way</b><p>Use AI to write the automation once. It then runs on tools the team already has, like Google Sheets and Apps Script.</p></div>
@@ -605,7 +609,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 </div></section>
 
 <div class="bigmark" id="bigmark" aria-hidden="true"><span class="in">Sheet<em>4</em></span></div>
-<footer><span>© 2026 Sheet 4 · by Gagan</span><span>Built with Claude AI · hosted on Cloudflare</span></footer>
+<footer><span>© 2026 Sheet 4 · by Gagan</span><span>Built with <span class="cl">Claude AI</span> · hosted on Cloudflare</span></footer>
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
@@ -886,6 +890,9 @@ const fr=$('#frame');if(fine){fr.addEventListener('mousemove',e=>{const r=fr.get
     else x.clearRect(0,0,W,H);
     const flow=(1-blend)*.32+(name==='scatter'?.07*blend:0);
     for(let i=0;i<N;i++){const p=P[i],q=T[i];if(!q)continue;
+      if(blend>0&&p.k<.4){const c=curl(p.x,p.y,t*.6);const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;if(dd<100*100){const f=(1-Math.sqrt(dd)/100)*2.2,an=Math.atan2(dy,dx);p.vx+=Math.cos(an)*f;p.vy+=Math.sin(an)*f}
+        p.vx+=c[0]*.09;p.vy+=c[1]*.09;p.vx*=.9;p.vy*=.9;p.x+=p.vx+.06;p.y+=p.vy;if(p.x<0)p.x+=W;else if(p.x>W)p.x-=W;if(p.y<0)p.y+=H;else if(p.y>H)p.y-=H;
+        x.fillStyle='rgba(243,235,220,'+(p.a*.55)+')';x.fillRect(p.x,p.y,p.r,p.r);continue}
       const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;
       if(dd<100*100){const f=(1-Math.sqrt(dd)/100)*2.6,an=Math.atan2(dy,dx);p.vx+=Math.cos(an)*f;p.vy+=Math.sin(an)*f}
       if(flow>0){const c=curl(p.x,p.y,t);p.vx+=c[0]*flow*(.6+p.k*.8);p.vy+=c[1]*flow*(.6+p.k*.8)}
