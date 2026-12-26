@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zomato by the Numbers · Sheet 4</title>
+<meta name="description" content="An independent data story on Eternal (Zomato and Blinkit): from losses to profit, and how groceries overtook dinner. Built by Gagan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0c0b;--ink:#17140f;--fg:#f4eee3;--cream:#f4eee3;--mut:#a59e92;--dim:#6f685d;--line:#26221e;--t:#c9583c;--t2:#e07a5f;--g:#2f9e6a;--gold:#b8955a;--serif:"Instrument Serif","Times New Roman",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,calc(100% - 12vw));margin:0 auto}
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1000px,calc(100% - 24px));height:58px;display:flex;align-items:center;gap:22px;padding:0 10px 0 16px;border-radius:30px;background:rgba(18,16,14,.62);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:6px 11px 5px 8px;background:#151515;border:1px solid #262626;border-bottom:2px solid #06c167;border-radius:8px 8px 3px 3px}
+.brand svg{width:16px;height:16px}.brand b{color:#06c167;font-weight:800}
+.nav .lk{display:flex;gap:18px;flex:1;font-size:14px;color:#cfc8bb}
+.nav .lk a:hover,.nav .lk button:hover{color:#fff}
+.nav .lk button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.live{font-size:12px;color:#bbb;display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:20px;background:#171513;border:1px solid #2a2622;white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:50%;background:#666}.live.on i{background:#46d369;box-shadow:0 0 8px #46d369}
+.drop{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:60;width:min(420px,92vw);background:rgba(16,14,12,.97);border:1px solid #2c2824;border-radius:14px;padding:8px;display:none;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.drop.on{display:block}.drop a{display:block;padding:11px 13px;border-radius:9px;font-size:14px}.drop a:hover{background:#1f1c19}.drop small{display:block;color:#8a8278;font-size:12px;margin-top:2px}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;padding:130px 0 80px}
+.kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--t2);font-weight:700;display:flex;align-items:center;gap:12px}
+.kick i{width:22px;height:1px;background:var(--t2)}
+h1{font-size:clamp(46px,6.8vw,96px);line-height:.95;letter-spacing:-.045em;font-weight:800;margin:22px 0 24px}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--t2)}
+.lead{font-size:18px;line-height:1.65;color:#c9c2b6;max-width:520px}
+.lead b{color:var(--fg)}
+.hstats{display:flex;gap:40px;margin-top:40px;flex-wrap:wrap}
+.hstats b{display:block;font-size:30px;font-weight:800;letter-spacing:-1px}.hstats span{font-size:13px;color:var(--mut)}
+.order{position:relative;background:var(--cream);color:var(--ink);border-radius:26px;padding:26px 26px 22px;box-shadow:0 50px 120px -30px rgba(201,88,60,.35),0 30px 60px rgba(0,0,0,.45);transform:rotate(1.5deg) translateY(30px);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1s ease}
+.ready .order{transform:rotate(1.5deg);opacity:1}
+.order:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.oh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.oh small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8d8272;font-weight:700}
+.oh b{font-size:22px;letter-spacing:-.5px}
+.oh .st{font-size:12px;font-weight:700;color:var(--g);background:rgba(47,158,106,.12);border:1px solid rgba(47,158,106,.35);padding:6px 10px;border-radius:20px;white-space:nowrap}
+.items{border-top:1px dashed #cdbfa6;border-bottom:1px dashed #cdbfa6;padding:8px 0}
+.it{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;opacity:0;transform:translateX(14px);transition:all .6s ease}
+.ready .it{opacity:1;transform:none}
+.it .q{font:600 12px ui-monospace,Menlo,monospace;color:#8d8272;border:1px solid #d8ccb5;border-radius:6px;padding:3px 6px}
+.it span b{display:block;font-size:15px}.it span small{font-size:12px;color:#8d8272}
+.it .p{font-weight:700;font-variant-numeric:tabular-nums}
+.bar4{height:6px;border-radius:4px;background:#e6dcc8;margin-top:6px;overflow:hidden}.bar4 i{display:block;height:100%;width:0;background:var(--t);border-radius:4px;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .4s}
+.tot{display:flex;justify-content:space-between;padding:14px 0 6px;font-size:14px;color:#6d6255}
+.tot.big{font-size:20px;color:var(--ink);font-weight:800;padding-top:8px}
+.tot.big span:last-child{color:var(--g)}
+.onote{font-size:11.5px;color:#9a8e7b;margin-top:10px;line-height:1.5}
+/* sections */
+section.s{padding:130px 0;position:relative}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+h2{font-size:clamp(34px,4.6vw,62px);font-weight:800;letter-spacing:-.04em;line-height:1;max-width:760px}
+.sub{color:var(--mut);font-size:16px;line-height:1.6;max-width:460px}
+.cream{background:linear-gradient(180deg,#f6f0e5,#efe6d4);color:var(--ink);border-radius:36px;margin:0 14px}
+.cream h2{color:var(--ink)}.cream h2 em{color:var(--t)}.cream .sub{color:#6a6155}.cream .kick{color:var(--t)}.cream .kick i{background:var(--t)}
+/* tracker */
+.trk{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:56px;position:relative}
+.trk:before{content:"";position:absolute;left:12px;right:12px;top:15px;height:2px;background:#d8ccb5}
+.trk .fill{position:absolute;left:12px;top:15px;height:2px;background:var(--g);width:0;transition:width 2.2s cubic-bezier(.4,0,.2,1)}
+.st4{position:relative;padding-right:18px}
+.st4 .d{width:32px;height:32px;border-radius:50%;background:#efe6d4;border:2px solid #d0c3aa;display:grid;place-items:center;position:relative;z-index:1;transition:all .5s ease}
+.st4 .d svg{width:15px;height:15px;stroke:#a99c84;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.st4.on .d{background:var(--g);border-color:var(--g);box-shadow:0 0 0 6px rgba(47,158,106,.15)}.st4.on .d svg{stroke:#fff}
+.st4 small{display:block;margin-top:16px;font:600 11px ui-monospace,Menlo,monospace;color:#8d8272;letter-spacing:1px}
+.st4 b{display:block;font-size:19px;margin-top:6px;letter-spacing:-.3px}
+.st4 p{font-size:13.5px;color:#6d6255;margin-top:6px;line-height:1.5}
+.panel{background:#fbf7ef;border:1px solid #e3d8c3;border-radius:22px;padding:24px 24px 14px;position:relative}
+.dpanel{background:#141210;border:1px solid var(--line);border-radius:22px;padding:24px 24px 14px}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}
+.ch text{font-family:Inter,sans-serif;font-size:13px;fill:#8d8272}
+.dpanel .ch text{fill:#7d766b}
+.ch .v{font-weight:700;fill:var(--ink)}.dpanel .ch .v{fill:var(--fg)}
+.br{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.br.neg{transform-origin:50% 0}
+.in .br{transform:scaleY(1)}
+.fd{opacity:0;transition:opacity .6s ease}.in .fd{opacity:1}
+.legend{display:flex;gap:18px;font-size:13px;color:#7d7264;margin-bottom:10px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.dpanel .legend{color:#a59e92}
+#tip{position:fixed;z-index:90;pointer-events:none;background:rgba(18,16,14,.95);color:var(--fg);border:1px solid #332e29;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.5;opacity:0;transition:opacity .15s;min-width:140px}
+#tip.on{opacity:1}#tip b{display:block}#tip span{color:#a59e92}
+/* race */
+.race{display:grid;gap:26px}
+.rq{display:grid;grid-template-columns:90px 1fr;gap:18px;align-items:center}
+.rq>b{font:600 13px ui-monospace,Menlo,monospace;color:#a59e92}
+.rl{display:grid;gap:8px}
+.rb{display:flex;align-items:center;gap:12px}
+.rb .tr{flex:1;height:30px;border-radius:8px;background:#1b1815;overflow:hidden;position:relative}
+.rb .tr i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.rb .tr i.bl{background:linear-gradient(90deg,#d4a23a,#f0c95a)}.rb .tr i.fd2{background:linear-gradient(90deg,#a9452d,var(--t2))}
+.rb .tr em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;font-weight:700;color:#1a1612;z-index:1;opacity:0;transition:opacity .4s ease 1s}
+.in .rb .tr em{opacity:1}
+.rb span{width:96px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+.rnote{margin-top:22px;font-size:13px;color:#7d766b}
+.flag{display:inline-flex;align-items:center;gap:8px;margin-top:30px;padding:10px 14px;border-radius:12px;background:rgba(240,201,90,.08);border:1px solid rgba(240,201,90,.3);color:#f0d88f;font-size:14px}
+/* menu cards */
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mc{background:#fbf7ef;border:1px solid #e3d8c3;border-radius:20px;padding:22px;position:relative;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s,box-shadow .3s}
+.mc.in{opacity:1;transform:none}.mc:hover{box-shadow:0 20px 40px -20px rgba(120,80,40,.35)}
+.mc small{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#8d8272;font-weight:700}
+.mc .val{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+.mc .val b{font-size:40px;font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.mc .val span{font-size:14px;color:#8d8272}
+.mc .chg{margin-top:10px;font-size:13px;font-weight:600;color:var(--g)}
+.mc:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(201,88,60,.14),transparent 70%)}
+/* insights */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ic{background:#141210;border:1px solid var(--line);border-radius:20px;padding:24px;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s,border-color .3s}
+.ic.in{opacity:1;transform:none}.ic:hover{border-color:#4a2a20}
+.ic small{font-family:var(--serif);font-style:italic;color:var(--t2);font-size:22px}
+.ic h3{font-size:20px;letter-spacing:-.3px;margin:8px 0}
+.ic p{color:#a59e92;font-size:14.5px;line-height:1.6}
+.rv{opacity:0;transform:translateY(34px);filter:blur(5px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1),filter 1s ease}
+.rv.in{opacity:1;transform:none;filter:none}
+footer{padding:60px 0 50px;border-top:1px solid var(--line);color:#7d766b;font-size:13.5px;line-height:1.8;margin-top:40px}
+footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}footer b{color:#ddd}
+.cl{color:#D97757}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:40px;padding-top:120px}.order{transform:none}.ready .order{transform:none}.nav .lk a.hm{display:none}.live{display:none}
+ .trk{grid-template-columns:1fr 1fr;row-gap:30px}.trk:before,.trk .fill{display:none}.menu,.cards{grid-template-columns:1fr}.rq{grid-template-columns:1fr;gap:8px}.rb span{width:80px;font-size:13px}
+ .ch text{font-size:36px}.cream{margin:0 8px;border-radius:26px}section.s{padding:90px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv,.mc,.ic,.it,.order{opacity:1;transform:none;filter:none}.br{transform:none}.fd{opacity:1}}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<nav class="nav">
+  <a class="brand" href="/" aria-label="Sheet 4 home"><svg viewBox="0 0 18 18"><rect x=".5" y=".5" width="17" height="17" rx="3" fill="#06c167"/><path d="M4 6.5h10M4 10h10M4 13.5h10M8 4v11" stroke="#fff" stroke-width="1.3" fill="none"/></svg>Sheet <b>4</b></a>
+  <div class="lk"><a class="hm" href="/">My portfolio</a><button id="srcB">Sources ▾</button><a id="sheetL" href="#" target="_blank" rel="noopener">Google Sheet</a></div>
+  <span class="live" id="src"><i></i>Loading</span>
+</nav>
+<div class="drop" id="drop">
+  <a href="https://nsearchives.nseindia.com/corporate/ZOMATO_28042026151721_SHLSigned.pdf" target="_blank" rel="noopener">Q4 FY26 shareholder letter (NSE)<small>FY26 numbers and definitions</small></a>
+  <a href="https://www.screener.in/company/ETERNAL/" target="_blank" rel="noopener">Financial history on Screener<small>Yearly and quarterly results</small></a>
+  <a id="sheetL2" href="#" target="_blank" rel="noopener">The data behind this page<small>Google Sheet, kept up to date by Gagan</small></a>
+</div>
+
+<div class="wrap">
+<header class="hero">
+  <div>
+    <div class="kick rv"><i></i>A data story · FY21 to Q2 FY27</div>
+    <h1 class="rv">Zomato,<br>by the <em>numbers.</em></h1>
+    <p class="lead rv" id="lead">How a food delivery app spent years in the red, turned a profit, and then watched <b>groceries overtake dinner</b>.</p>
+    <div class="hstats rv"><div><b id="h1v">–</b><span>revenue, FY26</span></div><div><b id="h2v">–</b><span>first full-year profit</span></div><div><b id="h3v">–</b><span>Blinkit vs food orders</span></div></div>
+  </div>
+  <div class="order" id="order">
+    <div class="oh"><div><small>Your order</small><b id="oTitle">Eternal · FY26</b></div><span class="st">● Delivered</span></div>
+    <div class="items" id="items"></div>
+    <div class="tot"><span>Revenue from operations</span><span id="oRev">–</span></div>
+    <div class="tot big"><span>Net profit</span><span id="oNp">–</span></div>
+    <p class="onote">Eternal Ltd is the company behind Zomato, Blinkit, Hyperpure and District. ₹ crore, FY26 (April 2025 to March 2026).</p>
+  </div>
+</header>
+</div>
+
+<section class="s cream" id="s1"><div class="wrap">
+  <div class="sh"><div><div class="kick rv"><i></i>Chapter 1 · The order tracker</div><h2 class="rv">From <em>losses</em> to lunch money.</h2></div>
+    <p class="sub rv">Every bar is one quarter of profit or loss. Red is money lost, green is money made. Watch the moment it turns.</p></div>
+  <div class="trk rv" id="trk"><span class="fill" id="tfill"></span>
+    <div class="st4"><span class="d"><svg viewBox="0 0 24 24"><path d="M6 2l1.5 4h9L18 2M5 6h14l-1 14H6z"/></svg></span><small>FY21–FY23</small><b>Order placed</b><p>Fast growth, heavy losses. Over ₹2,900 Cr lost in three years.</p></div>
+    <div class="st4"><span class="d"><svg viewBox="0 0 24 24"><path d="M12 2v6M12 22v-4M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6"/></svg></span><small>Q4 FY23</small><b>Preparing</b><p>Losses shrink quarter after quarter.</p></div>
+    <div class="st4"><span class="d"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M14 6h3l3 6M3 11h8l3 6"/></svg></span><small>Q1 FY24</small><b>On the way</b><p>The first quarterly profit: ₹2 Cr.</p></div>
+    <div class="st4"><span class="d"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><small>FY24</small><b>Delivered</b><p>First full-year profit: ₹351 Cr.</p></div>
+  </div>
+  <div class="panel rv"><div class="legend"><span><i style="background:#c9583c"></i>Loss</span><span><i style="background:#2f9e6a"></i>Profit</span><span>Net profit, ₹ crore, each quarter</span></div><svg class="ch" id="cQ"></svg></div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="sh"><div><div class="kick rv"><i></i>Chapter 2 · The bill</div><h2 class="rv">Revenue grew <em>27x</em> in five years.</h2></div>
+    <p class="sub rv">Yearly revenue in ₹ crore. The last bar comes with an asterisk: from FY26 Blinkit owns its stock, so the full price of every product now counts as revenue.</p></div>
+  <div class="dpanel rv"><div class="legend"><span><i style="background:#f0c95a"></i>Blinkit</span><span><i style="background:#e07a5f"></i>Food delivery</span><span><i style="background:#8d8272"></i>Hyperpure</span><span><i style="background:#4a443d"></i>Going-out &amp; others</span><span><i style="background:#3a342e"></i>Total (before the split)</span></div><svg class="ch" id="cY"></svg></div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="sh"><div><div class="kick rv"><i></i>Chapter 3 · The race</div><h2 class="rv">Groceries <em>overtook</em> dinner.</h2></div>
+    <p class="sub rv">Net order value: what customers actually ordered, in ₹ crore per quarter. Blinkit (quick commerce) against Zomato (food delivery).</p></div>
+  <div class="dpanel rv" id="raceP"><div class="race" id="race"></div><p class="rnote">Food delivery NOV for Q2 FY26 is worked out from the 21.5% growth Eternal reported for Q2 FY27.</p></div>
+  <div class="flag rv" id="flag">Q1 FY26 was the first quarter Blinkit's order value passed food delivery.</div>
+</div></section>
+
+<section class="s cream"><div class="wrap">
+  <div class="sh"><div><div class="kick rv"><i></i>Chapter 4 · Today's menu</div><h2 class="rv">Right now: <em id="nowQ">Q2 FY27</em>.</h2></div>
+    <p class="sub rv">The latest quarter, July to September 2026, from Eternal's results.</p></div>
+  <div class="menu" id="menu"></div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="sh"><div><div class="kick rv"><i></i>Chapter 5 · The receipt</div><h2 class="rv">What the numbers <em>say.</em></h2></div></div>
+  <div class="cards" id="cards"></div>
+  <footer><div class="row">
+    <div><b>Zomato by the Numbers</b><br>An independent analysis by Gagan, built with <span class="cl">Claude AI</span>.<br>Not affiliated with or endorsed by Eternal, Zomato or Blinkit.</div>
+    <div>Sources: Eternal annual reports, shareholder letters and NSE filings.<br>₹ crore, Indian financial year (April to March).<br><a href="/" style="color:#ddd">← Back to Sheet 4</a></div>
+  </div></footer>
+</div></section>
+
+<script>
+const SHEET_ID="";
+const BACKUP={"yearly":[{"y":"FY21","rev":1994,"np":-813},{"y":"FY22","rev":4192,"np":-1209},{"y":"FY23","rev":7079,"np":-971},{"y":"FY24","rev":12114,"np":351},{"y":"FY25","rev":20243,"np":527},{"y":"FY26","rev":54364,"np":366}],"quarterly":[{"q":"Q1 FY23","np":-186},{"q":"Q2 FY23","np":-251},{"q":"Q3 FY23","np":-347},{"q":"Q4 FY23","np":-188},{"q":"Q1 FY24","np":2},{"q":"Q2 FY24","np":36},{"q":"Q3 FY24","np":138},{"q":"Q4 FY24","np":175},{"q":"Q1 FY25","np":253},{"q":"Q2 FY25","np":176},{"q":"Q3 FY25","np":59},{"q":"Q4 FY25","np":39},{"q":"Q1 FY26","np":25},{"q":"Q2 FY26","np":65},{"q":"Q3 FY26","np":102},{"q":"Q4 FY26","np":174},{"q":"Q1 FY27","np":92},{"q":"Q2 FY27","np":125}],"segments":[{"y":"FY25","bl":5206,"fd":8080,"hp":6196,"ot":761},{"y":"FY26","bl":37779,"fd":10159,"hp":5366,"ot":1060}],"race":[{"q":"Q1 FY26","bl":9203,"fd":8967},{"q":"Q2 FY26","bl":11679,"fd":9420},{"q":"Q2 FY27","bl":20940,"fd":11445}],"now":[{"m":"Revenue","v":"24138","u":"₹ Cr","ch":"+78% YoY"},{"m":"Net profit","v":"125","u":"₹ Cr","ch":"+92% YoY"},{"m":"Adjusted EBITDA","v":"666","u":"₹ Cr","ch":"+197% YoY"},{"m":"Blinkit adj. EBITDA","v":"184","u":"₹ Cr","ch":"from −156 a year ago"},{"m":"Food delivery NOV","v":"11445","u":"₹ Cr","ch":"+21.5% YoY"},{"m":"Monthly food customers","v":"28.0","u":"million","ch":"+16% YoY"}],"insights":[{"t":"From losses to lunch money","x":"Three loss-making years, then a turnaround: −₹971 Cr in FY23 became +₹351 Cr in FY24."},{"t":"The first ₹2 crore","x":"Q1 FY24 brought the first quarterly profit. Every quarter since has stayed in the green."},{"t":"Groceries beat dinner","x":"Q1 FY26 was the first quarter Blinkit's order value passed food delivery. A year later it is almost double."},{"t":"Read revenue carefully","x":"FY26 revenue jumped mostly because Blinkit now owns inventory, so full product value counts as revenue."},{"t":"Food pays the bills","x":"Food delivery earned ₹627 Cr adjusted EBITDA in Q2 FY27, about 5.5% of its order value."},{"t":"28 million regulars","x":"On average 28 million people ordered food every month in Q2 FY27, up 16% in a year."}]};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+function parseCSV(t){const R=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=""}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);R.push(r);r=[];f=""}else f+=c}if(f!==""||r.length){r.push(f);R.push(r)}return R.filter(x=>x.some(v=>v.trim()!==""))}
+const num=v=>{const s=String(v??"").replace(/[₹,\s]/g,"");if(s==="")return null;const n=+s;return isFinite(n)?n:null};
+async function tab(n){const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(n)}&_=${Date.now()}`);if(!r.ok)throw 0;return parseCSV(await r.text()).slice(1)}
+async function load(){if(!SHEET_ID)return{d:BACKUP,live:false};
+  try{const [y,q,s,r,n,i]=await Promise.all(["Yearly","Quarterly","Segments","Race","Now","Insights"].map(tab));
+    const d={yearly:y.map(a=>({y:a[0].trim(),rev:num(a[1]),np:num(a[2])})).filter(a=>a.y&&a.rev!=null),quarterly:q.map(a=>({q:a[0].trim(),np:num(a[1])})).filter(a=>a.q&&a.np!=null),
+      segments:s.map(a=>({y:a[0].trim(),bl:num(a[1]),fd:num(a[2]),hp:num(a[3]),ot:num(a[4])})).filter(a=>a.y&&a.bl!=null),race:r.map(a=>({q:a[0].trim(),bl:num(a[1]),fd:num(a[2])})).filter(a=>a.q&&a.bl!=null),
+      now:n.map(a=>({m:a[0],v:a[1],u:a[2],ch:a[3]})).filter(a=>a.m),insights:i.map(a=>({t:a[0],x:a[1]})).filter(a=>a.t)};
+    if(d.yearly.length<3||!d.quarterly.length)throw 0;["segments","race","now","insights"].forEach(k=>{if(!d[k].length)d[k]=BACKUP[k]});return{d,live:true}}
+  catch(e){return{d:BACKUP,live:false}}}
+const C=v=>"₹"+Math.round(v).toLocaleString("en-IN")+" Cr";
+const NS="http://www.w3.org/2000/svg";function el(t,a,p,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p&&p.appendChild(e);return e}
+const tip=$("#tip");function bt(n,h){n.addEventListener("mousemove",e=>{tip.innerHTML=h;tip.classList.add("on");const w=tip.offsetWidth;tip.style.left=(e.clientX+16+w>innerWidth?e.clientX-w-16:e.clientX+16)+"px";tip.style.top=(e.clientY-tip.offsetHeight-10)+"px"});n.addEventListener("mouseleave",()=>tip.classList.remove("on"))}
+const mob=()=>innerWidth<900;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});
+
+function hero(d){const Y=d.yearly,l=Y[Y.length-1],f=Y[0],s=d.segments[d.segments.length-1],fp=Y.find(r=>r.np>0),rc=d.race[d.race.length-1];
+  $("#h1v").textContent=C(l.rev);$("#h2v").textContent=fp?fp.y:"–";$("#h3v").textContent=rc?(rc.bl/rc.fd).toFixed(1)+"x":"–";
+  $("#oTitle").textContent="Eternal · "+s.y;$("#oRev").textContent=C(l.rev);$("#oNp").textContent=(l.np>=0?"+":"")+C(l.np);
+  const tot=s.bl+s.fd+s.hp+s.ot,its=[["Blinkit","Quick commerce",s.bl],["Zomato","Food delivery",s.fd],["Hyperpure","Supplies for restaurants",s.hp],["District & others","Going-out and more",s.ot]];
+  $("#items").innerHTML=its.map((x,i)=>`<div class="it" style="transition-delay:${.5+i*.12}s"><span class="q">${Math.round(x[2]/tot*100)}%</span><span><b>${x[0]}</b><small>${x[1]}</small><div class="bar4"><i data-w="${x[2]/tot*100}"></i></div></span><span class="p">${C(x[2])}</span></div>`).join("")}
+
+function qChart(Q){const s=$("#cQ");s.innerHTML="";const W=1000,H=mob()?600:380,T=40,B=50;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const mx=Math.max(...Q.map(r=>Math.abs(r.np)))*1.15,zero=T+(H-T-B)*(Math.max(...Q.map(r=>r.np))/(Math.max(...Q.map(r=>r.np))-Math.min(0,...Q.map(r=>r.np))));
+  const span=Math.max(...Q.map(r=>r.np))-Math.min(0,...Q.map(r=>r.np)),k=(H-T-B)/span/1.05,slot=W/Q.length,bw=slot*.62;
+  el("line",{x1:0,x2:W,y1:zero,y2:zero,stroke:"#cdbfa6"},s);
+  let firstPos=Q.findIndex(r=>r.np>0);
+  Q.forEach((r,i)=>{const x=i*slot+(slot-bw)/2,h=Math.max(2,Math.abs(r.np)*k),y=r.np>=0?zero-h:zero;
+    const b=el("rect",{x,y,width:bw,height:h,rx:4,fill:r.np>=0?"#2f9e6a":"#c9583c",class:"br"+(r.np<0?" neg":"")},s);b.style.transitionDelay=(i*.06)+"s";
+    const show=!mob()||i%2==0||i==Q.length-1;if(show)el("text",{x:x+bw/2,y:r.np>=0?y-8:y+h+18,"text-anchor":"middle",class:"v fd"},s,(r.np>0?"+":"")+r.np).style.transitionDelay=(.4+i*.06)+"s";
+    const [qq,fy]=r.q.split(" ");if(qq=="Q1"||i==0)el("text",{x:x+bw/2,y:H-8,"text-anchor":"middle",style:"font-weight:600"},s,fy);
+    bt(b,`<b>${r.q}</b>${r.np>=0?"Profit":"Loss"} ${C(Math.abs(r.np))}`)});
+  if(firstPos>0){const x=firstPos*slot+slot/2;const g=el("g",{class:"fd"},s);g.style.transitionDelay="1.4s";
+    el("line",{x1:x,x2:x,y1:T-24,y2:zero-14,stroke:"#2f9e6a","stroke-dasharray":"4 4"},g);el("text",{x:x+8,y:T-12,style:"fill:#2f9e6a;font-weight:700"},g,"First profit")}}
+
+function yChart(Y,S){const s=$("#cY");s.innerHTML="";const W=1000,H=mob()?620:420,T=50,B=40;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const mx=Math.max(...Y.map(r=>r.rev))*1.12,slot=W/Y.length,bw=Math.min(110,slot*.58),h=v=>(H-T-B)*v/mx,cols={bl:"#f0c95a",fd:"#e07a5f",hp:"#8d8272",ot:"#4a443d"};
+  for(let i=1;i<=4;i++){const yv=H-B-(H-T-B)*i/4;el("line",{x1:0,x2:W,y1:yv,y2:yv,stroke:"#221f1b"},s)}
+  Y.forEach((r,i)=>{const x=i*slot+(slot-bw)/2,seg=S.find(z=>z.y===r.y);let y=H-B;
+    if(seg){["ot","hp","fd","bl"].forEach((k,j)=>{const hh=h(seg[k]);y-=hh;const b=el("rect",{x,y:y+1,width:bw,height:Math.max(0,hh-2),rx:4,fill:cols[k],class:"br"},s);b.style.transitionDelay=(i*.1+j*.08)+"s";
+        bt(b,`<b>${r.y} · ${{bl:"Blinkit",fd:"Food delivery",hp:"Hyperpure",ot:"Going-out & others"}[k]}</b>${C(seg[k])}<br><span>${Math.round(seg[k]/r.rev*100)}% of revenue</span>`)})}
+    else{const b=el("rect",{x,y:H-B-h(r.rev),width:bw,height:h(r.rev),rx:4,fill:"#3a342e",class:"br"},s);b.style.transitionDelay=(i*.1)+"s";bt(b,`<b>${r.y}</b>Revenue ${C(r.rev)}<br><span>Net ${r.np>=0?"profit":"loss"} ${C(Math.abs(r.np))}</span>`)}
+    const t=el("text",{x:x+bw/2,y:H-B-h(r.rev)-12,"text-anchor":"middle",class:"v fd"},s,(r.rev/1000).toFixed(r.rev<10000?1:1)+"k");t.style.transitionDelay=(.5+i*.1)+"s";
+    el("text",{x:x+bw/2,y:H-12,"text-anchor":"middle",style:"font-weight:600"},s,r.y);
+    if(i==Y.length-1&&seg){const g=el("g",{class:"fd"},s);g.style.transitionDelay="1.6s";el("text",{x:x-14,y:H-B-h(r.rev)+28,"text-anchor":"end",style:"fill:#f0c95a;font-weight:700"},g,"* inventory model")}})}
+
+function race(R){const box=$("#race"),mx=Math.max(...R.flatMap(r=>[r.bl,r.fd]));
+  box.innerHTML=R.map(r=>`<div class="rq"><b>${r.q}</b><div class="rl"><div class="rb"><div class="tr"><i class="bl" data-w="${r.bl/mx*100}"></i><em>Blinkit</em></div><span>${C(r.bl).replace(" Cr","")}</span></div><div class="rb"><div class="tr"><i class="fd2" data-w="${r.fd/mx*100}"></i><em>Food delivery</em></div><span>${C(r.fd).replace(" Cr","")}</span></div></div></div>`).join("")}
+
+function menu(N){$("#menu").innerHTML=N.map((n,i)=>`<div class="mc" style="transition-delay:${i%3*.1}s"><small>${n.m}</small><div class="val"><b data-n="${String(n.v).replace(/,/g,'')}">0</b><span>${n.u}</span></div><div class="chg">${n.ch}</div></div>`).join("");$$(".mc").forEach(m=>io.observe(m));
+  const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,v=+b.dataset.n,dec=String(b.dataset.n).includes(".")?1:0;let t0=null;co.unobserve(b);
+    const f=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/1400),x=v*(1-Math.pow(1-p,3));b.textContent=dec?x.toFixed(1):Math.round(x).toLocaleString("en-IN");if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+  $$(".mc b[data-n]").forEach(b=>co.observe(b))}
+
+function cards(I){$("#cards").innerHTML=I.map((c,i)=>`<div class="ic" style="transition-delay:${i%3*.1}s"><small>${String(i+1).padStart(2,"0")}</small><h3>${c.t.replace(/[<>&]/g,"")}</h3><p>${c.x.replace(/[<>&]/g,"")}</p></div>`).join("");$$(".ic").forEach(c=>io.observe(c))}
+
+// tracker lights up step by step
+function tracker(){const t=$("#trk"),steps=[...t.querySelectorAll(".st4")];new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
+  $("#tfill").style.width="calc(100% - 24px)";steps.forEach((s,i)=>setTimeout(()=>s.classList.add("on"),300+i*600))},{threshold:.5}).observe(t)}
+
+// nav
+$("#srcB").onclick=e=>{e.stopPropagation();$("#drop").classList.toggle("on")};document.addEventListener("click",e=>{if(!$("#drop").contains(e.target))$("#drop").classList.remove("on")});
+const SL=SHEET_ID?`https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`:"#";$("#sheetL").href=SL;$("#sheetL2").href=SL;if(!SHEET_ID){$("#sheetL").style.display="none";$("#sheetL2").style.display="none"}
+
+let D;function render(){qChart(D.quarterly);yChart(D.yearly,D.segments)}
+load().then(({d,live})=>{D=d;const c=$("#src");c.classList.toggle("on",live);c.innerHTML=`<i></i>${live?"Live data":"Built-in data"}`;
+  hero(d);render();race(d.race);menu(d.now);cards(d.insights);tracker();
+  const lastQ=d.quarterly[d.quarterly.length-1];if(lastQ)$("#nowQ").textContent=lastQ.q;
+  $$(".rv,.panel,.dpanel").forEach(n=>io.observe(n));
+  const rp=$("#raceP");new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();$$("#race i").forEach((x,i)=>setTimeout(()=>x.style.width=x.dataset.w+"%",i*120))}},{threshold:.4}).observe(rp);
+  requestAnimationFrame(()=>{document.body.classList.add("ready");setTimeout(()=>$$("#items .bar4 i").forEach(x=>x.style.width=x.dataset.w+"%"),300)})});
+let rw=mob();addEventListener("resize",()=>{if(mob()!==rw&&D){rw=mob();render();$$(".panel,.dpanel").forEach(n=>n.classList.add("in"))}});
+</script>
+</body>
+</html>

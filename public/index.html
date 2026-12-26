@@ -489,6 +489,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
           <h5 class="st">My projects <b>Live</b></h5>
           <a class="pr st" href="/demo/fleetops/"><b class="dot g"></b><span>FleetOps<small>Live demo · fleet operations portal</small></span><i>→</i></a>
           <a class="pr st" href="/projects/netflix/"><b class="dot g"></b><span>Netflix by the numbers<small>Data story · revenue, profit, regions</small></span><i>→</i></a>
+          <a class="pr st" href="/projects/zomato/"><b class="dot g"></b><span>Zomato by the numbers<small>Data story · losses to profit, Blinkit race</small></span><i>→</i></a>
           <a class="pr st" href="#top"><b class="dot g"></b><span>Sheet 4<small>This portfolio website</small></span><i>→</i></a>
         </div>
         <div>
@@ -770,7 +771,7 @@ $$('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingC
   // 3. go to (cmd/ctrl + k)
   const G=$('#goto'),gi=$('#gIn'),gl=$('#gList');
   const ITEMS=[['A1','Featured work','#work','section'],['A2','More work','#hpin','section'],['B1','Services','#services','section'],['C1','About','#about','section'],['E1','Why Sheet 4?','#why4','section'],['D1','Contact','#contact','section'],
-    ['P1','FleetOps live demo','/demo/fleetops/','project'],['P2','Netflix by the Numbers','/projects/netflix/','project'],['@','Email Gagan','mailto:gagansingh0206@gmail.com','contact'],['in','LinkedIn','https://www.linkedin.com/in/gagansingh0206','contact']];
+    ['P1','FleetOps live demo','/demo/fleetops/','project'],['P2','Netflix by the Numbers','/projects/netflix/','project'],['P3','Zomato by the Numbers','/projects/zomato/','project'],['@','Email Gagan','mailto:gagansingh0206@gmail.com','contact'],['in','LinkedIn','https://www.linkedin.com/in/gagansingh0206','contact']];
   let gsel=0,gcur=[];
   function gRender(){const q=gi.value.trim().toLowerCase();gcur=ITEMS.filter(it=>!q||(it[0]+' '+it[1]+' '+it[3]).toLowerCase().includes(q));gsel=Math.min(gsel,Math.max(0,gcur.length-1));
     gl.innerHTML=gcur.length?gcur.map((it,i)=>`<li class="${i===gsel?'on':''}" data-i="${i}"><i>${it[0]}</i>${it[1]}<small>${it[3]}</small></li>`).join(''):'<li><i>#N/A</i>Nothing found</li>';
@@ -863,7 +864,13 @@ const PROJECTS=[
    tags:['Data storytelling','Live Google Sheet','Interactive charts'],
    ticks:['Thirteen years of revenue and profit, taken from Netflix\'s own filings','Rows, hover previews and pop-ups that feel like a streaming app','Search any year, quarter or region and jump straight to it','Change a number in the Google Sheet and the page updates itself'],
    note:'Independent analysis from public filings. Not affiliated with Netflix.',
-   shots:[['/assets/netflix-home.jpg','home'],['/assets/netflix-rows.jpg','rows'],['/assets/netflix-popup.jpg','details']]}
+   shots:[['/assets/netflix-home.jpg','home'],['/assets/netflix-rows.jpg','rows'],['/assets/netflix-popup.jpg','details']]},
+  {name:'Zomato by the Numbers',sub:'Data story',badge:'NEW',url:'/projects/zomato/',cta:'Open the data story',host:'zomato by the numbers',
+   desc:'How a food delivery app spent years in the red, turned a profit, and then watched groceries overtake dinner. Eternal\'s results told like an order on its way.',
+   tags:['Data storytelling','Indian financials','Live Google Sheet'],
+   ticks:['Every quarter of profit and loss from FY23 to Q2 FY27, with the turning point marked','An order tracker for the journey: placed, preparing, on the way, delivered','The race between Blinkit and food delivery, quarter by quarter','The latest quarter as menu cards, with an honest note on how revenue is counted'],
+   note:'Independent analysis from public filings. Not affiliated with Eternal, Zomato or Blinkit.',
+   shots:[['/assets/zomato-home.jpg','home'],['/assets/zomato-tracker.jpg','order tracker'],['/assets/zomato-race.jpg','the race']]}
 ];
 $('#pcount').textContent=PROJECTS.length;
 let P=0,cur=0,timer,imgs=[],dots=[];
